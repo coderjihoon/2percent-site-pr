@@ -21,7 +21,7 @@ function NavLinks({
 
   const isWorkRoute =
     pathname === "/work" ||
-    (pathname !== "/" && pathname !== "/contact");
+    (pathname !== "/" && pathname !== "/contact" && pathname !== "/about");
 
   return (
     <nav className={className}>
@@ -62,11 +62,9 @@ export default function SiteHeader() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 md:h-20 md:px-10">
-          <div className="hidden w-[120px] md:block" aria-hidden="true" />
-
           <Link
-            href="/work"
-            className="absolute left-1/2 -translate-x-1/2 transition-opacity hover:opacity-80"
+            href="/"
+            className="transition-opacity hover:opacity-80"
             onClick={() => setMenuOpen(false)}
           >
             <Image
