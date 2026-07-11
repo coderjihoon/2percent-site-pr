@@ -43,9 +43,7 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef(0);
   const wheelLockedRef = useRef(false);
-  const wheelUnlockTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
+  const wheelUnlockTimeoutRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const goTo = useCallback(
