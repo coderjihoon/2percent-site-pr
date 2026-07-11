@@ -1,326 +1,299 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import HeroCanvas from "@/components/home/HeroCanvas";
+import CaseCarousel, {
+  type MarketingCase,
+} from "@/components/home/CaseCarousel";
+import FaqList from "@/components/home/FaqList";
+import ProblemScrollStory from "@/components/home/ProblemScrollStory";
 import { getAllPortfolios } from "@/lib/portfolios";
 import type { Portfolio } from "@/types/portfolio";
 
 export const revalidate = 60;
 
-const diagnosisPoints = [
-  "가격을 말하기 전에 신뢰를 먼저 보이게 합니다.",
-  "대표님의 강점을 고객이 이해하는 언어로 바꿉니다.",
-  "문의 전까지의 판단 순서를 의도적으로 설계합니다.",
-] as const;
+export const metadata: Metadata = {
+  title: "잘 만든 이유를, 고객이 선택할 이유로",
+  description:
+    "이퍼센트는 잘 만든 제품·공간·서비스가 발견되고, 이해되고, 선택되기까지의 마케팅을 진단하고 실행합니다.",
+};
 
-const aiMetrics = [
-  {
-    value: "2x",
-    label: "더 많은 컨셉 탐색",
-  },
-  {
-    value: "35%",
-    label: "브리프부터 납품까지 더 빠르게",
-  },
-  {
-    value: "99%",
-    label: "더 선명한 임팩트",
-  },
-] as const;
+const BOOKING_URL = "";
 
-const principles = [
+const methods = [
   {
-    index: "01",
-    title: "포지셔닝",
-    body: "누구에게, 어떤 이유로 선택되어야 하는지 먼저 정리합니다.",
+    number: "01",
+    title: "한 문장으로 정합니다.",
+    body: "누구에게 왜 필요한지, 고객이 선택해야 할 이유를 선명하게 만듭니다.",
   },
   {
-    index: "02",
-    title: "메시지",
-    body: "대표님의 강점이 고객 언어로 이해되도록 문장을 다듬습니다.",
+    number: "02",
+    title: "모든 접점에서 증명합니다.",
+    body: "가격·구성·혜택·콘텐츠·상세페이지·홈페이지·광고가 같은 이유를 말하게 합니다.",
   },
   {
-    index: "03",
-    title: "시각적 신뢰",
-    body: "첫인상에서 가격과 품질을 납득시키는 기준을 만듭니다.",
-  },
-  {
-    index: "04",
-    title: "전환 흐름",
-    body: "관심이 문의로 이어지도록 고객의 판단 순서를 설계합니다.",
+    number: "03",
+    title: "결과로 다음 행동을 정합니다.",
+    body: "가설을 세우고 실행한 뒤, 반응을 확인해 다음 우선순위를 결정합니다.",
   },
 ] as const;
 
-function PrimaryLink({
-  href,
-  children,
-}: {
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group inline-flex min-h-12 items-center gap-5 border border-accent bg-accent px-5 text-sm font-semibold text-foreground transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6"
-    >
-      <span>{children}</span>
-      <span
-        className="h-px w-8 bg-foreground transition-transform duration-300 group-hover:translate-x-1"
-        aria-hidden="true"
-      />
-    </Link>
-  );
+const diagnosisSteps = [
+  "되는시간에서 일정과 업체명(이름란)·전화번호를 남깁니다.",
+  "이퍼센트가 홈페이지·판매 페이지·SNS·후기를 먼저 점검합니다.",
+  "온라인 미팅에서 60분 동안 선택과 매출을 막는 핵심 문제 하나를 진단합니다.",
+  "진단 종료 후 24시간 안에 진단 노트와 3개월 제안서를 전달합니다.",
+] as const;
+
+const diagnosisOutputs = [
+  {
+    title: "진단 노트",
+    items: [
+      "현재 마케팅에 대한 결론",
+      "선택과 매출을 막는 핵심 문제 1개",
+      "문제의 근거와 원인 가설",
+    ],
+  },
+  {
+    title: "3개월 제안서",
+    items: [
+      "3개월 목표와 검증 기준",
+      "월별 실행 방향과 우선순위",
+      "실제 실행 범위와 일정",
+      "협업 조건과 다음 단계",
+    ],
+  },
+] as const;
+
+const faqs = [
+  {
+    question: "어떤 사업에 적합한가요?",
+    answer:
+      "제품·공간·서비스에는 자신 있지만 고객의 선택과 매출이 기대만큼 따라오지 않고, 무엇부터 바꿔야 할지 선명하지 않은 대표님께 적합합니다. 팔로워 증가나 단기 광고 집행만 원하는 경우에는 맞지 않을 수 있습니다.",
+  },
+  {
+    question: "예약 전에 무엇을 준비해야 하나요?",
+    answer:
+      "별도 제안서나 사전 설문은 필요하지 않습니다. 예약 시 업체명과 전화번호만 남겨주세요. 이퍼센트가 공개된 사업 정보와 현재 마케팅을 먼저 살펴보고 만납니다.",
+  },
+  {
+    question: "진단 비용이 있나요?",
+    answer: "마케팅 진단은 비용 없이 진행됩니다.",
+  },
+  {
+    question: "진단 후에는 무엇을 받나요?",
+    answer:
+      "진단을 완료한 모든 사업자에게 진단 종료 후 24시간 안에 선택과 매출을 막는 핵심 문제 하나를 정리한 진단 노트와, 이를 해결할 3개월 목표·실행 방향·우선순위를 담은 제안서를 전달합니다.",
+  },
+  {
+    question: "제안서를 받으면 계약해야 하나요?",
+    answer:
+      "아닙니다. 진단과 제안서를 확인한 뒤 협업 여부는 자유롭게 결정할 수 있습니다.",
+  },
+] as const;
+
+function findPortfolio(
+  portfolios: Portfolio[],
+  keywords: readonly string[],
+) {
+  return portfolios.find((portfolio) => {
+    const searchable = [portfolio.title, portfolio.client, portfolio.slug]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    return keywords.some((keyword) => searchable.includes(keyword));
+  });
 }
 
-function PortfolioPreview({ portfolios }: { portfolios: Portfolio[] }) {
-  if (portfolios.length === 0) {
+function BookingLink({
+  placement,
+  className = "",
+}: {
+  placement: "hero" | "diagnosis" | "final";
+  className?: string;
+}) {
+  const classes = `inline-flex min-h-12 items-center justify-between gap-8 border border-accent px-5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className}`;
+
+  if (!BOOKING_URL) {
     return (
-      <div className="mx-auto max-w-[1400px] px-6 pb-20 md:px-10 md:pb-28">
-        <p className="border-y border-border py-10 text-sm text-foreground-muted">
-          대표 포트폴리오를 준비 중입니다.
-        </p>
-      </div>
+      <span
+        className={`${classes} cursor-not-allowed bg-accent/60 text-foreground/75`}
+        aria-disabled="true"
+        title="예약 링크 준비 중"
+      >
+        마케팅 진단받기
+        <span aria-hidden="true">↗</span>
+      </span>
     );
   }
 
+  const url = new URL(BOOKING_URL);
+  url.searchParams.set("utm_source", "2percent_home");
+  url.searchParams.set("utm_medium", "website");
+  url.searchParams.set("utm_content", placement);
+
   return (
-    <div className="mx-auto max-w-[1400px] px-6 pb-20 md:px-10 md:pb-28">
-      <div className="divide-y divide-border border-y border-border">
-        {portfolios.map((portfolio, index) => (
-          <Link
-            key={portfolio.slug}
-            href={`/${portfolio.slug}`}
-            className="group grid grid-cols-1 gap-6 py-8 transition-colors hover:bg-surface md:grid-cols-[92px_minmax(0,1fr)_minmax(260px,420px)] md:items-center md:gap-8 md:px-4"
-          >
-            <span className="font-serif text-5xl leading-none text-foreground-subtle transition-colors group-hover:text-accent md:text-6xl">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+    <a
+      href={url.toString()}
+      className={`${classes} bg-accent text-foreground hover:bg-accent-hover`}
+    >
+      마케팅 진단받기
+      <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
 
-            <span className="block min-w-0">
-              <span className="block text-2xl font-semibold leading-tight text-foreground md:text-4xl">
-                {portfolio.title}
-              </span>
-              <span className="mt-3 block text-sm text-foreground-muted">
-                {[portfolio.client, portfolio.year].filter(Boolean).join(" / ")}
-              </span>
-              {portfolio.summary ? (
-                <span className="mt-5 block max-w-[42rem] text-sm leading-7 text-foreground-muted md:text-base">
-                  {portfolio.summary}
-                </span>
-              ) : null}
-            </span>
-
-            <span className="relative block aspect-[16/10] overflow-hidden bg-surface md:aspect-[5/3]">
-              <Image
-                src={portfolio.thumbnail.src}
-                alt={portfolio.thumbnail.alt ?? portfolio.title}
-                fill
-                className="object-cover opacity-82 grayscale transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100 group-hover:grayscale-0"
-                sizes="(max-width: 767px) 100vw, 420px"
-              />
-            </span>
-          </Link>
-        ))}
-      </div>
-    </div>
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
+      {children}
+    </p>
   );
 }
 
 export default async function Home() {
-  const portfolios = (await getAllPortfolios()).slice(0, 4);
+  const portfolios = await getAllPortfolios();
+  const knockknock = findPortfolio(portfolios, ["노크노크", "knock"]);
+  const gongwon = findPortfolio(portfolios, ["공원갈비", "gongwon"]);
+  const worksy = findPortfolio(portfolios, ["웍시", "worksy"]);
+
+  const cases: MarketingCase[] = [
+    {
+      id: "knockknock",
+      index: "01 / 03",
+      label: "직접 운영 사례",
+      name: "노크노크",
+      headline: "2년 직접 운영 · 누적 매출 5억+",
+      accent: "참여 멤버 1,000명+ · 한 기수 200명+ · 추천지수 96%",
+      paragraphs: [
+        {
+          body: "책과 질문을 중심으로 한 독서 경험을 고객이 비용을 내고 계속 참여하고 싶은 브랜드로 만들며, 발견부터 선택·참여·재구매까지의 전 과정을 직접 운영했습니다.",
+        },
+      ],
+      href: knockknock ? `/${knockknock.slug}` : undefined,
+      linkLabel: "노크노크 보기",
+    },
+    {
+      id: "gongwon-galbi",
+      index: "02 / 03",
+      label: "검증된 성과 사례",
+      name: "공원갈비",
+      headline:
+        "9일간 광고비 24만 원으로, 네이버 플레이스 방문 1,903회를 만들었습니다.",
+      paragraphs: [
+        {
+          title: "출발점",
+          body: "고기의 맛과 품질에 대한 만족도는 높았지만, 복잡한 메뉴판과 어수선한 플레이스 사진 때문에 강점이 고객에게 직관적으로 전달되지 않았습니다.",
+        },
+        {
+          title: "진단",
+          body: "유입만 늘리는 것으로는 부족했습니다. 고객이 방문하고 주문하기 직전에 보는 메뉴판과 대표 사진까지 함께 바꿔야 했습니다.",
+        },
+        {
+          title: "실행",
+          body: "네이버 플레이스 유입 광고를 세팅하고, 메뉴판을 전면 재설계한 뒤 플레이스 대표 사진을 교체했습니다.",
+        },
+        {
+          title: "결과",
+          body: "9일 · 광고비 24만 원 · 네이버 플레이스 방문 1,903회 · 플레이스 방문당 광고비 126원",
+        },
+      ],
+      href: gongwon ? `/${gongwon.slug}` : undefined,
+      linkLabel: "공원갈비 사례 보기",
+    },
+    {
+      id: "worksy",
+      index: "03 / 03",
+      label: "개선 사례 · 현재 실행·검증 중",
+      name: "웍시",
+      headline: "저소음 키보드를 ‘뮤트톤 키보드’로 재정의했습니다.",
+      paragraphs: [
+        {
+          title: "출발점",
+          body: "저소음·디자인·타건감 등 장점은 많았지만, 기존 키보드와 구분되는 선택 이유가 선명하지 않았습니다.",
+        },
+        {
+          title: "진단",
+          body: "광고 CTR 4~5%로 클릭과 유입은 정상 범위였지만 구매 전환이 병목이었습니다. 20·30대 여성 직장인에게는 스펙의 나열보다 책상 위에 두고 싶은 미감과 일하는 시간의 분위기가 더 중요하다고 판단했습니다.",
+        },
+        {
+          title: "변화",
+          body: "색감·소리·공간을 하나로 묶는 ‘뮤트톤 키보드’로 포지셔닝하고, 상세페이지와 콘텐츠의 메시지를 같은 방향으로 재설계했습니다.",
+        },
+      ],
+      href: worksy ? `/${worksy.slug}` : undefined,
+      linkLabel: "웍시 사례 보기",
+    },
+  ];
 
   return (
-    <>
-      <section className="relative overflow-hidden border-b border-border bg-background">
+    <article>
+      <section className="relative min-h-[calc(100svh-4rem)] overflow-hidden md:min-h-[calc(100svh-5rem)]">
+        <Image
+          src="/home-hero-consultation.png"
+          alt="마케팅 진단을 진행하는 이퍼센트"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-accent"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.52)_0%,rgba(0,0,0,0.7)_52%,rgba(0,0,0,0.9)_100%)]"
           aria-hidden="true"
         />
-        <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-[1600px] grid-cols-1 md:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,0.95fr)_minmax(420px,0.72fr)]">
-          <div className="relative z-10 flex min-h-[calc(100svh-4rem)] flex-col justify-between px-6 py-10 md:min-h-[calc(100svh-5rem)] md:px-10 md:py-12 lg:pr-0">
-            <div className="flex items-start justify-between gap-8 text-[11px] font-medium uppercase leading-relaxed tracking-[0.22em] text-foreground-subtle">
-              <p>2percent brand strategy</p>
-            </div>
-
-            <div className="pb-8 pt-20 md:pt-28 lg:pb-12">
-              <div className="max-w-[980px]">
-                <h1 className="hero-fade-up hero-fade-up-delay-1 text-[clamp(4.6rem,8.4vw,8.8rem)] font-semibold leading-[0.84] tracking-normal text-foreground">
-                  Beyond
-                  <br />
-                  average,
-                  <br />
-                  into
-                  <br />
-                  choice
-                </h1>
-              </div>
-            </div>
-
-            <div className="border-t border-border pt-7">
-              <div>
-                <p className="text-[clamp(1.35rem,2.3vw,2.35rem)] font-semibold leading-tight tracking-normal">
-                  단 2%, 고객에게 선택받는 브랜드로 만듭니다.
-                </p>
-                <p className="mt-4 max-w-[42rem] text-sm leading-7 text-foreground-muted md:text-base">
-                  제품력과 대표님의 경험이 고객에게 충분히 보이도록, 브랜드의
-                  기준과 표현, 문의 흐름을 함께 정리합니다.
-                </p>
-                <div className="mt-7">
-                  <PrimaryLink href="/contact">브랜드 진단 문의하기</PrimaryLink>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-55 lg:pointer-events-auto lg:relative lg:inset-auto lg:min-h-0 lg:border-l lg:border-border lg:opacity-100">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_62%_42%,rgba(239,68,68,0.2),transparent_27%),linear-gradient(180deg,rgba(255,255,255,0.03)_0%,rgba(0,0,0,0)_34%),#030303]" />
-            <HeroCanvas />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.42)_38%,rgba(0,0,0,0)_72%),linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.72)_100%)] lg:bg-[linear-gradient(180deg,rgba(0,0,0,0.02)_0%,rgba(0,0,0,0.74)_100%),linear-gradient(90deg,rgba(0,0,0,0.42)_0%,rgba(0,0,0,0)_52%)]" />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1400px] flex-col items-start justify-center px-6 py-20 text-left md:min-h-[calc(100svh-5rem)] md:px-10">
+          <p className="hero-fade-up border border-foreground/30 bg-background/35 px-4 py-2 text-xs font-medium text-foreground/85 backdrop-blur-sm md:text-sm">
+            잘 만드는 일과, 잘 파는 일은 다릅니다.
+          </p>
+          <h1 className="hero-fade-up hero-fade-up-delay-1 mt-7 max-w-[1100px] text-balance text-[clamp(2.5rem,4.5vw,5rem)] font-medium leading-[1.02] tracking-tight">
+            잘 만든 이유를,
+            <br />
+            고객이 선택할 이유로.
+          </h1>
+          <p className="hero-fade-up hero-fade-up-delay-1 mt-8 max-w-[690px] text-[0.9375rem] leading-8 text-foreground/80 md:text-[1.0625rem]">
+            이퍼센트는 잘 만든 제품·공간·서비스가 고객에게 발견되고,
+            <br />
+            이해되고, 선택되기까지의 마케팅을 설계하고 실행합니다.
+          </p>
+          <div className="hero-fade-up hero-fade-up-delay-1 mt-8 flex flex-col items-start">
+            <BookingLink placement="hero" />
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-[1600px] px-6 pb-24 pt-20 md:px-10 md:pb-36 md:pt-28">
-          <div className="border-t border-border pt-10 md:pt-16">
-            <div className="grid grid-cols-1 gap-14 md:gap-20 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-6">
-                <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
-                  AI-Forward Design
-                </p>
-                <h2 className="mt-6 max-w-[820px] text-[clamp(3.3rem,7.4vw,8.4rem)] font-semibold leading-[0.86] tracking-normal">
-                  The Studio,
-                  <br />
-                  Augmented.
-                </h2>
-                <p className="mt-8 max-w-[36rem] border-l border-accent pl-5 text-base leading-8 text-foreground-muted md:text-lg md:leading-9">
-                  AI를 디자인 전 과정에 통합합니다. 손맛을 대체하기 위해서가
-                  아니라, 탐색과 반복의 속도를 높여 더 나은 결과를 만들기
-                  위해서입니다.
-                </p>
-              </div>
+      <ProblemScrollStory />
 
-              <div className="lg:col-span-5 lg:col-start-8 lg:pt-10">
-                <div className="divide-y divide-border border-y border-border">
-                  {aiMetrics.map((metric) => (
-                    <div
-                      key={metric.value}
-                      className="grid grid-cols-[minmax(7rem,0.42fr)_minmax(0,1fr)] items-end gap-6 py-8 md:gap-10 md:py-10"
-                    >
-                      <p className="font-serif text-[clamp(4.5rem,9vw,7.5rem)] font-light leading-none tracking-normal text-foreground">
-                        {metric.value}
-                      </p>
-                      <p className="pb-3 text-right text-xs font-medium uppercase leading-6 tracking-[0.2em] text-foreground-muted md:pb-4">
-                        {metric.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute left-6 top-16 hidden text-[clamp(8rem,17vw,18rem)] font-semibold leading-none text-surface md:block"
-          aria-hidden="true"
-        >
-          2%
-        </div>
-        <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 py-24 md:px-10 md:py-36 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
-              The problem
-            </p>
-          </div>
-          <div className="lg:col-span-8">
-            <h2 className="max-w-[900px] text-[clamp(2.7rem,6.6vw,7.5rem)] font-semibold leading-[0.9] tracking-normal">
-              좋은 제품이
-              <br />
-              평균처럼 보이는 순간
-            </h2>
-            <div className="mt-12 grid gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(280px,0.55fr)] md:items-start">
-              <p className="max-w-[680px] text-lg leading-9 text-foreground-muted md:text-xl md:leading-10">
-                고객은 제품만 보고 결정하지 않습니다. 보이는 말, 가격을
-                설명하는 방식, 후기와 포트폴리오의 순서, 문의 전까지의
-                경험을 함께 보고 판단합니다. 이 구조가 약하면 좋은 제품도
-                평균처럼 보입니다.
+      <section className="border-b border-border bg-surface">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
+          <SectionLabel>02. How we work</SectionLabel>
+          <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-24">
+            <div>
+              <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+                실행을 늘리기 전에,
+                <br />
+                선택이 멈춘 지점부터 찾습니다.
+              </h2>
+              <p className="mt-8 max-w-xl text-[0.9375rem] leading-8 text-foreground-muted md:text-[1.0625rem]">
+                잘 만든 이유가 고객의 선택 이유가 되도록 잘 팔리는 마케팅을
+                다시 설계합니다.
               </p>
-              <div className="border-l border-accent pl-5">
-                <p className="text-3xl font-semibold leading-none text-accent">
-                  Not more noise.
-                </p>
-                <p className="mt-4 text-sm leading-7 text-foreground-muted">
-                  더 많이 노출되기 전에, 먼저 다르게 선택될 기준을 만들어야
-                  합니다.
-                </p>
-              </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-[radial-gradient(circle_at_78%_18%,rgba(239,68,68,0.18),transparent_28%),#080808]">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-14 px-6 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
-              Shift the standard
-            </p>
-            <h2 className="mt-6 max-w-[620px] text-[clamp(2.4rem,5vw,5.8rem)] font-semibold leading-[0.94] tracking-normal">
-              노출보다 중요한 것은 가격을 납득시키는 브랜드 구조입니다.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-xl leading-10 text-foreground md:text-2xl md:leading-[1.65]">
-              2percent는 더 많이 알리는 일보다 먼저, 더 비싸도 선택할
-              이유를 만듭니다.
-            </p>
-            <ul className="mt-10 divide-y divide-border border-y border-border">
-              {diagnosisPoints.map((point, index) => (
-                <li
-                  key={point}
-                  className="grid grid-cols-[4rem_minmax(0,1fr)] gap-5 py-6"
-                >
-                  <span className="font-serif text-3xl leading-none text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-base leading-8 text-foreground-muted md:text-lg">
-                    {point}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-36">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
-              What we organize
-            </p>
-            <p className="mt-6 max-w-[18rem] text-sm leading-7 text-foreground-muted">
-              흩어진 장점을 네 가지 기준으로 재배열합니다.
-            </p>
-          </div>
-          <div className="lg:col-span-8">
             <div className="divide-y divide-border border-y border-border">
-              {principles.map((item) => (
+              {methods.map((method) => (
                 <article
-                  key={item.title}
-                  className="group grid grid-cols-[4.5rem_minmax(0,1fr)] gap-5 py-8 md:grid-cols-[7rem_minmax(180px,0.45fr)_minmax(0,1fr)] md:gap-8 md:py-10"
+                  key={method.number}
+                  className="grid grid-cols-[3rem_minmax(0,1fr)] gap-5 py-7 md:grid-cols-[4rem_minmax(0,1fr)] md:py-9"
                 >
-                  <span className="font-serif text-4xl leading-none text-foreground-subtle transition-colors group-hover:text-accent md:text-6xl">
-                    {item.index}
+                  <span className="text-xs font-medium text-accent">
+                    {method.number}
                   </span>
-                  <h3 className="text-2xl font-semibold leading-tight tracking-normal md:text-3xl">
-                    {item.title}
-                  </h3>
-                  <p className="col-start-2 max-w-[34rem] text-sm leading-7 text-foreground-muted md:col-start-auto md:text-base md:leading-8">
-                    {item.body}
-                  </p>
+                  <div>
+                    <h3 className="text-xl font-medium md:text-2xl">
+                      {method.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-foreground-muted md:text-base md:leading-8">
+                      {method.body}
+                    </p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -328,55 +301,113 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-surface">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
-              Selected work
-            </p>
-            <h2 className="mt-6 max-w-[820px] text-[clamp(2.5rem,5.6vw,6.5rem)] font-semibold leading-[0.9] tracking-normal">
-              실제로 정리한 브랜드의 결과
+      <section className="border-b border-border py-24 md:py-32">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+          <SectionLabel>03. Experience & cases</SectionLabel>
+          <div className="mt-10 grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.72fr)] lg:gap-x-24 lg:gap-y-8">
+            <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+              직접 팔아본 경험에서,
+              <br />
+              선택이 매출이 되는 과정을
+              <br />
+              배웠습니다.
             </h2>
+            <p className="max-w-2xl text-[0.9375rem] leading-8 text-foreground-muted md:text-[1.0625rem] md:leading-9 lg:col-start-1">
+              이퍼센트는 조언만 해온 팀이 아닙니다. 노크노크를 2년간 직접
+              운영해 누적 매출 5억+를 만들었고, 이 경험을 만든 대표가 모든
+              마케팅 진단을 직접 진행합니다.
+            </p>
           </div>
-          <Link
-            href="/work"
-            className="group inline-flex min-h-11 items-center gap-4 self-start border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:self-auto"
-          >
-            <span>전체 작업 보기</span>
-            <span
-              className="h-px w-7 bg-current transition-transform duration-300 group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </Link>
         </div>
-        <PortfolioPreview portfolios={portfolios} />
+        <div className="mt-14 md:mt-20">
+          <CaseCarousel cases={cases} />
+        </div>
       </section>
 
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 py-24 md:px-10 md:py-36 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <h2 className="text-[clamp(3.6rem,7vw,6rem)] font-semibold leading-[0.92] tracking-normal">
-              Connect
-              <br />
-              with us.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium leading-snug tracking-normal text-foreground">
-              브랜드 진단과 프로젝트 문의를 남겨주시면, 확인 후 순차적으로
-              답변드리겠습니다.
-            </p>
-            <p className="mt-7 max-w-[620px] text-base leading-8 text-foreground-muted md:text-lg">
-              지금의 브랜드가 가격, 신뢰, 문의 전환을 충분히 설명하고 있는지
-              함께 점검해 보겠습니다. 간단한 상황과 고민을 알려주시면 필요한
-              방향부터 정리해드립니다.
-            </p>
-            <div className="mt-10">
-              <PrimaryLink href="/contact">브랜드 진단 문의하기</PrimaryLink>
+      <section className="border-b border-border bg-surface">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
+          <SectionLabel>04. 60min diagnosis</SectionLabel>
+          <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(420px,1fr)] lg:gap-24">
+            <div>
+              <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+                정밀한 온라인 마케팅 진단으로, 막힌 문제 하나와 그 해결법을
+                찾습니다.
+              </h2>
+              <p className="mt-8 max-w-2xl text-[0.9375rem] leading-8 text-foreground-muted md:text-[1.0625rem]">
+                60분 동안 선택과 매출을 막는 가장 큰 문제 하나를 진단하고,
+                그 문제를 해결할 3개월 실행안을 설계해 제안합니다.
+              </p>
+              <div className="mt-9 max-w-[320px]">
+                <BookingLink placement="diagnosis" className="w-full" />
+              </div>
             </div>
+            <ol className="divide-y divide-border border-y border-border">
+              {diagnosisSteps.map((step, index) => (
+                <li
+                  key={step}
+                  className="grid grid-cols-[3rem_minmax(0,1fr)] gap-5 py-7 md:grid-cols-[4rem_minmax(0,1fr)] md:py-8"
+                >
+                  <span className="text-xs font-medium text-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-[0.9375rem] leading-8 md:text-[1.0625rem]">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="mt-20 grid border-y border-border md:grid-cols-2 md:divide-x md:divide-border">
+            {diagnosisOutputs.map((output) => (
+              <article
+                key={output.title}
+                className="py-9 first:border-b first:border-border md:px-10 md:first:border-b-0 md:first:pl-0 md:last:pr-0"
+              >
+                <h3 className="text-2xl font-medium">{output.title}</h3>
+                <ul className="mt-6 space-y-3 text-sm leading-7 text-foreground-muted md:text-base">
+                  {output.items.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="text-accent" aria-hidden="true">
+                        —
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
-    </>
+
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
+          <SectionLabel>05. FAQ</SectionLabel>
+          <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(220px,0.42fr)_minmax(0,1fr)] lg:gap-24">
+            <h2 className="text-[clamp(2rem,3vw,3.25rem)] font-medium leading-[1.08] tracking-tight">
+              진단 전에
+              <br />
+              확인할 것들
+            </h2>
+            <FaqList faqs={faqs} />
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
+        <div className="border-y border-border py-12 md:py-16">
+          <h2 className="max-w-[1150px] text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+            잘 만들었다는 확신이 있다면,
+            <br />
+            이제 고객이 선택할 이유를 선명하게 만들 차례입니다.
+          </h2>
+          <div className="mt-12 grid gap-4 md:grid-cols-[320px_1fr] md:items-center">
+            <BookingLink placement="final" className="w-full" />
+            <p className="text-sm text-foreground-muted">
+              60분 진단 · 24시간 내 진단 노트와 제안서
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
   );
 }
