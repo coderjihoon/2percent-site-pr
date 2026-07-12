@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const DURATION_MS = 2200;
+const DURATION_MS = 1100;
+const COMPLETE_DELAY_MS = 125;
+const FADE_OUT_DURATION_MS = 250;
 
 function progressColor(progress: number): string {
   const t = progress / 100;
@@ -42,8 +44,8 @@ export default function OnboardingSplash() {
             if (!mounted) return;
             setVisible(false);
             document.body.style.overflow = "";
-          }, 500);
-        }, 250);
+          }, FADE_OUT_DURATION_MS);
+        }, COMPLETE_DELAY_MS);
       }
     };
 
@@ -60,7 +62,7 @@ export default function OnboardingSplash() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background transition-opacity duration-250 ${
         fadeOut ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       aria-hidden={fadeOut}

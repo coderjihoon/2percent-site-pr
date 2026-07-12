@@ -17,14 +17,14 @@ export default function FaqList({ faqs }: { faqs: readonly Faq[] }) {
         const answerId = `faq-answer-${index}`;
 
         return (
-          <article key={faq.question} className="py-7 md:py-9">
+          <article key={faq.question}>
             <h3>
               <button
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={answerId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-6 text-left text-base font-medium transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:text-lg"
+                className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-7 text-left text-base font-medium transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:py-9 md:text-lg"
               >
                 <span>{faq.question}</span>
                 <span

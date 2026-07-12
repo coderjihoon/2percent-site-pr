@@ -253,16 +253,17 @@ html {
 }
 
 .problem-story-step {
-  opacity: 0.2;
-  transform: translateY(1.5rem);
+  opacity: 0.24;
+  transform: translate3d(0, 0.875rem, 0) scale(0.975);
+  transform-origin: left center;
   transition:
-    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.problem-story-step[data-active="true"] {
+.problem-story-step-shell[data-active="true"] .problem-story-step {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {

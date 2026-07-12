@@ -15,6 +15,7 @@ export type MarketingCase = {
   name: string;
   headline: string;
   accent?: string;
+  highlights?: readonly string[];
   paragraphs: { title?: string; body: string }[];
   href?: string;
   linkLabel: string;
@@ -42,8 +43,6 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
 export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef(0);
-  const wheelLockedRef = useRef(false);
-  const wheelUnlockTimeoutRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const goTo = useCallback(
@@ -62,42 +61,6 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
     },
     [cases.length],
   );
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const handleWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-
-      const direction = event.deltaY > 0 ? 1 : -1;
-      const nextIndex = activeIndexRef.current + direction;
-
-      // At either end, let the browser resume normal page scrolling.
-      if (nextIndex < 0 || nextIndex >= cases.length) return;
-
-      event.preventDefault();
-      if (wheelLockedRef.current) return;
-
-      wheelLockedRef.current = true;
-      goTo(nextIndex);
-
-      if (wheelUnlockTimeoutRef.current) {
-        window.clearTimeout(wheelUnlockTimeoutRef.current);
-      }
-      wheelUnlockTimeoutRef.current = window.setTimeout(() => {
-        wheelLockedRef.current = false;
-      }, 450);
-    };
-
-    track.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      track.removeEventListener("wheel", handleWheel);
-      if (wheelUnlockTimeoutRef.current) {
-        window.clearTimeout(wheelUnlockTimeoutRef.current);
-      }
-    };
-  }, [cases.length, goTo]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -129,7 +92,7 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
     <div>
       <div
         ref={trackRef}
-        className="case-carousel-track flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-6 pb-3 md:gap-6 md:px-10 min-[1480px]:px-[max(2.5rem,calc((100vw-1400px)/2))]"
+        className="case-carousel-track flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-6 pb-3 md:gap-6 md:px-10 min-[1480px]:px-[max(2.5rem,calc((100vw-1400px)/2))]"
         aria-label="이퍼센트 운영 및 개선 사례"
       >
         {cases.map((item) => (
@@ -153,13 +116,31 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
             </div>
 
             <div className="flex flex-1 flex-col pt-8 md:pt-10">
-              <p className="max-w-[800px] text-balance text-3xl font-medium leading-tight tracking-tight md:text-5xl">
+              <p className="max-w-[800px] whitespace-pre-line text-balance text-3xl font-medium leading-tight tracking-tight md:text-5xl">
                 {item.headline}
               </p>
               {item.accent ? (
                 <p className="mt-5 text-sm font-medium leading-7 text-accent md:text-base">
                   {item.accent}
                 </p>
+              ) : null}
+
+              {item.highlights ? (
+                <div className="mt-7 border-y border-border py-5">
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
+                    핵심 성과
+                  </p>
+                  <ul className="mt-4 grid gap-2 text-sm leading-7 text-foreground-muted md:grid-cols-2 md:gap-x-8 md:text-base">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight} className="flex gap-2">
+                        <span className="text-accent" aria-hidden="true">
+                          —
+                        </span>
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ) : null}
 
               <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-x-10">

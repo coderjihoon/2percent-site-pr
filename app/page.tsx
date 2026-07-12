@@ -26,7 +26,7 @@ const methods = [
   },
   {
     number: "02",
-    title: "모든 접점에서 증명합니다.",
+    title: "모든 구성에서 증명합니다.",
     body: "가격·구성·혜택·콘텐츠·상세페이지·홈페이지·광고가 같은 이유를 말하게 합니다.",
   },
   {
@@ -111,7 +111,7 @@ function BookingLink({
   placement: "hero" | "diagnosis" | "final";
   className?: string;
 }) {
-  const classes = `inline-flex min-h-12 items-center justify-between gap-8 border border-accent px-5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className}`;
+  const classes = `inline-flex min-h-12 items-center justify-between gap-4 border border-accent px-5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className}`;
 
   if (!BOOKING_URL) {
     return (
@@ -120,7 +120,7 @@ function BookingLink({
         aria-disabled="true"
         title="예약 링크 준비 중"
       >
-        마케팅 진단받기
+        무료 마케팅 진단받기(30분)
         <span aria-hidden="true">↗</span>
       </span>
     );
@@ -136,7 +136,7 @@ function BookingLink({
       href={url.toString()}
       className={`${classes} bg-accent text-foreground hover:bg-accent-hover`}
     >
-      마케팅 진단받기
+      무료 마케팅 진단받기(30분)
       <span aria-hidden="true">↗</span>
     </a>
   );
@@ -166,7 +166,7 @@ export default async function Home() {
       accent: "참여 멤버 1,000명+ · 한 기수 200명+ · 추천지수 96%",
       paragraphs: [
         {
-          body: "책과 질문을 중심으로 한 독서 경험을 고객이 비용을 내고 계속 참여하고 싶은 브랜드로 만들며, 발견부터 선택·참여·재구매까지의 전 과정을 직접 운영했습니다.",
+          body: "책과 질문을 중심으로 한 독서 경험을 고객이 높은 비용을 내고 계속 참여하고 싶은 브랜드로 만들며, 발견부터 선택·참여·재구매까지의 전 과정을 직접 운영했습니다.",
         },
       ],
       href: knockknock ? `/${knockknock.slug}` : undefined,
@@ -177,24 +177,29 @@ export default async function Home() {
       index: "02 / 03",
       label: "검증된 성과 사례",
       name: "공원갈비",
-      headline:
-        "9일간 광고비 24만 원으로, 네이버 플레이스 방문 1,903회를 만들었습니다.",
+      headline: "방문당 광고비 90원,\n한 달 만에 전화 문의 125% 증가.",
+      highlights: [
+        "네이버 플레이스 방문당 광고비 90원 (업계 평균 500~800원)",
+        "플레이스 유입 29% 증가",
+        "전화 문의 125% 증가",
+        "릴스 12만 회 노출",
+      ],
       paragraphs: [
         {
           title: "출발점",
-          body: "고기의 맛과 품질에 대한 만족도는 높았지만, 복잡한 메뉴판과 어수선한 플레이스 사진 때문에 강점이 고객에게 직관적으로 전달되지 않았습니다.",
+          body: "고기의 맛과 품질에 대한 만족도는 높았지만, 복잡한 메뉴판과 어수선한 플레이스 사진 때문에 방문과 주문을 결정할 이유가 직관적으로 보이지 않았습니다.",
         },
         {
           title: "진단",
-          body: "유입만 늘리는 것으로는 부족했습니다. 고객이 방문하고 주문하기 직전에 보는 메뉴판과 대표 사진까지 함께 바꿔야 했습니다.",
+          body: "유입만 늘리는 것으로는 부족했습니다. 고객을 플레이스로 데려오는 광고와, 방문·주문 직전에 보는 메뉴판·대표 사진을 함께 바꿔야 했습니다.",
         },
         {
           title: "실행",
-          body: "네이버 플레이스 유입 광고를 세팅하고, 메뉴판을 전면 재설계한 뒤 플레이스 대표 사진을 교체했습니다.",
+          body: "네이버 플레이스 유입 광고를 세팅하고, 메뉴판을 전면 재설계했으며, 플레이스 대표 사진과 릴스 콘텐츠를 개선했습니다.",
         },
         {
-          title: "결과",
-          body: "9일 · 광고비 24만 원 · 네이버 플레이스 방문 1,903회 · 플레이스 방문당 광고비 126원",
+          title: "검증",
+          body: "9일간 광고비 24만 원으로 플레이스 방문 1,903회를 만들었습니다. 마케팅 직후 플레이스 유입은 29%, 한 달 만에 전화 문의는 125% 증가했고, 릴스는 12만 회 노출되었습니다.",
         },
       ],
       href: gongwon ? `/${gongwon.slug}` : undefined,
@@ -205,7 +210,7 @@ export default async function Home() {
       index: "03 / 03",
       label: "개선 사례 · 현재 실행·검증 중",
       name: "웍시",
-      headline: "저소음 키보드를 ‘뮤트톤 키보드’로 재정의했습니다.",
+      headline: "저소음 키보드를 ‘뮤트톤 키보드’로\n재정의했습니다.",
       paragraphs: [
         {
           title: "출발점",
@@ -247,7 +252,7 @@ export default async function Home() {
           <h1 className="hero-fade-up hero-fade-up-delay-1 mt-7 max-w-[1100px] text-balance text-[clamp(2.5rem,4.5vw,5rem)] font-medium leading-[1.02] tracking-tight">
             잘 만든 이유를,
             <br />
-            고객이 선택할 이유로.
+            고객이 선택할 이유로
           </h1>
           <p className="hero-fade-up hero-fade-up-delay-1 mt-8 max-w-[690px] text-[0.9375rem] leading-8 text-foreground/80 md:text-[1.0625rem]">
             이퍼센트는 잘 만든 제품·공간·서비스가 고객에게 발견되고,
@@ -281,7 +286,7 @@ export default async function Home() {
               {methods.map((method) => (
                 <article
                   key={method.number}
-                  className="grid grid-cols-[3rem_minmax(0,1fr)] gap-5 py-7 md:grid-cols-[4rem_minmax(0,1fr)] md:py-9"
+                  className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-5 py-7 md:grid-cols-[4rem_minmax(0,1fr)] md:py-9"
                 >
                   <span className="text-xs font-medium text-accent">
                     {method.number}
@@ -393,18 +398,17 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
-        <div className="border-y border-border py-12 md:py-16">
+      <section className="mx-auto flex min-h-[70svh] max-w-[1400px] items-center px-6 py-24 md:px-10 md:py-32">
+        <div className="w-full border-y border-border py-12 md:py-16">
           <h2 className="max-w-[1150px] text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
             잘 만들었다는 확신이 있다면,
             <br />
-            이제 고객이 선택할 이유를 선명하게 만들 차례입니다.
+            이제 고객이 선택할 이유를
+            <br />
+            선명하게 만들 차례입니다.
           </h2>
-          <div className="mt-12 grid gap-4 md:grid-cols-[320px_1fr] md:items-center">
-            <BookingLink placement="final" className="w-full" />
-            <p className="text-sm text-foreground-muted">
-              60분 진단 · 24시간 내 진단 노트와 제안서
-            </p>
+          <div className="mt-12 grid gap-4 md:grid-cols-[1fr_320px] md:items-center">
+            <BookingLink placement="final" className="w-fit md:col-start-2" />
           </div>
         </div>
       </section>

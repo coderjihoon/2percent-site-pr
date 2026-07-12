@@ -51,24 +51,41 @@ export default function ProblemScrollStory() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const mostVisible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    let frameId: number | null = null;
 
-        if (mostVisible) {
-          setActiveIndex(Number(mostVisible.target.getAttribute("data-step")));
+    const updateActiveStep = () => {
+      frameId = null;
+      const activationLine = window.innerHeight * 0.52;
+      let nextIndex = 0;
+
+      stepRefs.current.forEach((step, index) => {
+        if (!step) return;
+
+        const { top, height } = step.getBoundingClientRect();
+        if (top + height / 2 <= activationLine) {
+          nextIndex = index;
         }
-      },
-      { rootMargin: "-20% 0px -30%", threshold: [0.25, 0.5, 0.75] },
-    );
+      });
 
-    stepRefs.current.forEach((step) => {
-      if (step) observer.observe(step);
-    });
+      setActiveIndex((currentIndex) =>
+        currentIndex === nextIndex ? currentIndex : nextIndex,
+      );
+    };
 
-    return () => observer.disconnect();
+    const scheduleUpdate = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(updateActiveStep);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (
@@ -86,32 +103,34 @@ export default function ProblemScrollStory() {
               }}
               data-step={index}
               data-active={activeIndex === index}
-              className="problem-story-step grid min-h-[52svh] content-center items-start gap-6 py-14 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-10 md:py-20"
+              className="problem-story-step-shell flex min-h-[26svh] items-center py-7 md:py-10"
             >
-              <span className="text-xs font-medium text-accent">
-                {step.number}
-              </span>
-              {step.type === "heading" ? (
-                <h2 className="-mt-[0.25em] max-w-[900px] text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
-                  {step.lines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </h2>
-              ) : (
-                <p
-                  className={`-mt-[0.25em] max-w-3xl text-[clamp(1.25rem,2.1vw,2rem)] leading-[1.55] tracking-tight text-foreground ${
-                    step.emphasis ? "font-medium" : ""
-                  }`}
-                >
-                  {step.lines.map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
-                </p>
-              )}
+              <div className="problem-story-step grid w-full items-start gap-6 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-10">
+                <span className="text-xs font-medium text-accent">
+                  {step.number}
+                </span>
+                {step.type === "heading" ? (
+                  <h2 className="-mt-[0.25em] flex max-w-3xl flex-col gap-4 text-[clamp(1.25rem,2.1vw,2rem)] font-medium leading-[1.55] tracking-tight md:gap-5">
+                    {step.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </h2>
+                ) : (
+                  <p
+                    className={`-mt-[0.25em] flex max-w-3xl flex-col gap-4 text-[clamp(1.25rem,2.1vw,2rem)] leading-[1.55] tracking-tight text-foreground md:gap-5 ${
+                      step.emphasis ? "font-medium" : ""
+                    }`}
+                  >
+                    {step.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
             </article>
           ))}
         </div>
