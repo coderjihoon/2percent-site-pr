@@ -23,37 +23,31 @@ export default function OnboardingSplash() {
   useEffect(() => {
     document.body.style.overflow = "hidden";
 
-    const start = performance.now();
-    let frameId = 0;
-    let mounted = true;
+    const startedAt = Date.now();
 
-    const tick = (now: number) => {
-      if (!mounted) return;
+    const progressTimer = window.setInterval(() => {
+      const elapsed = Date.now() - startedAt;
+      setProgress(Math.min(99, Math.round((elapsed / DURATION_MS) * 100)));
+    }, 25);
 
-      const elapsed = now - start;
-      const next = Math.min(100, Math.round((elapsed / DURATION_MS) * 100));
-      setProgress(next);
+    const completeTimer = window.setTimeout(() => {
+      window.clearInterval(progressTimer);
+      setProgress(100);
 
-      if (next < 100) {
-        frameId = requestAnimationFrame(tick);
-      } else {
-        window.setTimeout(() => {
-          if (!mounted) return;
-          setFadeOut(true);
-          window.setTimeout(() => {
-            if (!mounted) return;
-            setVisible(false);
-            document.body.style.overflow = "";
-          }, FADE_OUT_DURATION_MS);
-        }, COMPLETE_DELAY_MS);
-      }
-    };
+      window.setTimeout(() => {
+        setFadeOut(true);
+      }, COMPLETE_DELAY_MS);
+    }, DURATION_MS);
 
-    frameId = requestAnimationFrame(tick);
+    const dismissTimer = window.setTimeout(() => {
+      setVisible(false);
+      document.body.style.overflow = "";
+    }, DURATION_MS + COMPLETE_DELAY_MS + FADE_OUT_DURATION_MS);
 
     return () => {
-      mounted = false;
-      cancelAnimationFrame(frameId);
+      window.clearInterval(progressTimer);
+      window.clearTimeout(completeTimer);
+      window.clearTimeout(dismissTimer);
       document.body.style.overflow = "";
     };
   }, []);

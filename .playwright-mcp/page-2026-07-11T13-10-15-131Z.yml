@@ -1,0 +1,158 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - img "이퍼센트" [ref=e3]
+    - paragraph [ref=e6]: 0%
+  - banner [ref=e7]:
+    - generic [ref=e8]:
+      - link [ref=e9] [cursor=pointer]:
+        - /url: /
+        - img "이퍼센트" [ref=e10]
+      - navigation [ref=e12]:
+        - link "Works" [ref=e13] [cursor=pointer]:
+          - /url: /work
+        - link "Contact" [ref=e14] [cursor=pointer]:
+          - /url: /contact
+  - generic [ref=e16]:
+    - main [ref=e17]:
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - paragraph [ref=e22]: 2percent marketing diagnosis
+            - paragraph [ref=e23]: 60min / proposal in 24h
+          - generic [ref=e24]:
+            - paragraph [ref=e25]: 잘 만드는 일과,잘 파는 일은다릅니다.
+            - generic [ref=e26]:
+              - heading "잘 만든 이유를, 고객이 선택할 이유로." [level=1] [ref=e27]: 잘 만든 이유를,고객이 선택할 이유로.
+              - paragraph [ref=e28]: 이퍼센트는 잘 만든 제품·공간·서비스가 고객에게 발견되고, 이해되고, 선택되기까지의 마케팅을 설계하고 실행합니다.
+              - generic [ref=e29]:
+                - generic "예약 링크 준비 중" [ref=e30]: 마케팅 진단받기
+                - paragraph [ref=e33]: 60분 진단 · 24시간 내 진단 노트와 제안서
+        - generic [ref=e34]:
+          - img "마케팅 진단을 위한 상담 장면" [ref=e35]
+          - generic [ref=e38]:
+            - generic [ref=e39]:
+              - paragraph [ref=e40]: 2년
+              - paragraph [ref=e41]: 직접 운영
+            - generic [ref=e42]:
+              - paragraph [ref=e43]: 5억+
+              - paragraph [ref=e44]: 누적 매출
+            - generic [ref=e45]:
+              - paragraph [ref=e46]: 1,000명+
+              - paragraph [ref=e47]: 참여 멤버
+            - generic [ref=e48]:
+              - paragraph [ref=e49]: 96%
+              - paragraph [ref=e50]: 추천지수
+      - generic [ref=e52]:
+        - generic [ref=e53]:
+          - paragraph [ref=e54]: What we diagnose
+          - paragraph [ref=e55]: 제품·공간·서비스 자체를 바꾸는 진단이 아닙니다.
+        - generic [ref=e56]:
+          - heading "고객의 선택이 막힌 지점을 마케팅에서 찾습니다." [level=2] [ref=e57]: 고객의 선택이 막힌 지점을마케팅에서 찾습니다.
+          - paragraph [ref=e58]: 잘 만든 이유가 고객에게 선택할 이유로 번역되지 않으면, 좋은 제품도 가격과 노출 경쟁 안에 갇힙니다. 이퍼센트는 고객이 발견하고, 이해하고, 비교하고, 문의하기까지의 흐름을 정밀하게 점검합니다.
+          - generic [ref=e59]:
+            - generic [ref=e60]: 가격
+            - generic [ref=e61]: 구성
+            - generic [ref=e62]: 혜택
+            - generic [ref=e63]: 메시지
+            - generic [ref=e64]: 콘텐츠
+            - generic [ref=e65]: 상세페이지
+            - generic [ref=e66]: 홈페이지
+            - generic [ref=e67]: 광고
+            - generic [ref=e68]: 판매 과정
+      - generic [ref=e71]:
+        - generic [ref=e72]:
+          - paragraph [ref=e73]: Built by operation
+          - heading "직접 팔아본 경험에서, 선택이 매출이 되는 과정을 배웠습니다." [level=2] [ref=e74]: 직접 팔아본 경험에서,선택이 매출이 되는 과정을 배웠습니다.
+        - generic [ref=e75]:
+          - paragraph [ref=e76]: 이퍼센트는 조언만 해온 팀이 아닙니다. 노크노크를 2년간 직접 운영해 누적 매출 5억+를 만들었고, 이 경험을 만든 대표가 모든 마케팅 진단을 직접 진행합니다.
+          - article [ref=e78]:
+            - heading "노크노크" [level=3] [ref=e79]
+            - generic [ref=e80]:
+              - paragraph [ref=e81]: 2년 직접 운영 · 누적 매출 5억+
+              - paragraph [ref=e82]: 참여 멤버 1,000명+ · 한 기수 200명+ · 추천지수 96%
+              - paragraph [ref=e83]: 책과 질문을 중심으로 한 독서 경험을 고객이 비용을 내고 계속 참여하고 싶은 브랜드로 만들며, 발견부터 선택·참여· 재구매까지의 전 과정을 직접 운영했습니다.
+              - generic [ref=e84]: 포트폴리오 준비 중
+      - generic [ref=e88]:
+        - generic [ref=e89]:
+          - paragraph [ref=e90]: Cases
+          - heading "주장보다 경험으로 보여줍니다." [level=2] [ref=e91]
+        - generic [ref=e93]:
+          - article [ref=e94]:
+            - generic [ref=e95]:
+              - paragraph [ref=e96]: 검증된 성과 사례
+              - heading "공원갈비" [level=3] [ref=e97]
+            - generic [ref=e98]:
+              - paragraph [ref=e99]: 9일간 광고비 24만 원으로, 네이버 플레이스 방문 1,903회를 만들었습니다.
+              - paragraph [ref=e100]: 고기의 맛과 품질에 대한 만족도는 높았지만, 고객이 발견하고 선택하기까지의 마케팅 흐름에 개선 여지가 있었습니다.
+              - paragraph [ref=e101]: 변화 내용은 원문 확인 전까지 추가 성과처럼 보이게 쓰지 않습니다.
+              - link "공원갈비 사례 보기" [ref=e103] [cursor=pointer]:
+                - /url: /gongwon-galbi
+          - article [ref=e106]:
+            - generic [ref=e107]:
+              - paragraph [ref=e108]: 개선 사례
+              - heading "웍시" [level=3] [ref=e109]
+            - generic [ref=e110]:
+              - paragraph [ref=e111]: 스펙의 나열을, 책상 위에 두고 싶은 뮤트톤 키보드의 이유로 바꿨습니다.
+              - paragraph [ref=e112]: CTR 4~5%로 클릭과 유입은 정상 범위였지만 구매 전환이 병목이었습니다. 색감·소리·공간을 하나로 묶어 상세페이지와 콘텐츠의 메시지를 같은 방향으로 재설계했습니다.
+              - link "웍시 사례 보기" [ref=e114] [cursor=pointer]:
+                - /url: /worksy
+      - generic [ref=e118]:
+        - generic [ref=e119]:
+          - paragraph [ref=e120]: 60min diagnosis
+          - heading "막힌 문제 하나와 그 해결법을 찾습니다." [level=2] [ref=e121]: 막힌 문제 하나와그 해결법을 찾습니다.
+          - paragraph [ref=e122]: 60분 동안 선택과 매출을 막는 가장 큰 문제 하나를 진단하고, 그 문제를 해결할 3개월 실행안을 설계합니다.
+          - generic "예약 링크 준비 중" [ref=e124]: 마케팅 진단받기
+        - generic [ref=e128]:
+          - article [ref=e129]:
+            - generic [ref=e130]: "01"
+            - generic [ref=e131]:
+              - heading "공개 정보와 현재 마케팅을 먼저 봅니다." [level=3] [ref=e132]
+              - paragraph [ref=e133]: 업체명과 전화번호, 가능한 일정만 남겨주세요. 만나기 전 공개된 사업 정보와 고객이 처음 마주하는 마케팅 흐름을 확인합니다.
+          - article [ref=e134]:
+            - generic [ref=e135]: "02"
+            - generic [ref=e136]:
+              - heading "선택과 매출을 막는 문제 하나를 좁힙니다." [level=3] [ref=e137]
+              - paragraph [ref=e138]: 제품 자체가 아니라 발견, 이해, 비교, 문의, 구매로 이어지는 과정에서 가장 큰 병목을 찾습니다.
+          - article [ref=e139]:
+            - generic [ref=e140]: "03"
+            - generic [ref=e141]:
+              - heading "3개월 실행 방향으로 정리합니다." [level=3] [ref=e142]
+              - paragraph [ref=e143]: 진단 후 24시간 안에 핵심 문제, 목표, 실행 방향, 우선순위를 담은 진단 노트와 제안서를 전달합니다.
+      - generic [ref=e145]:
+        - generic [ref=e146]:
+          - paragraph [ref=e147]: FAQ
+          - heading "진단 전에 확인할 것들" [level=2] [ref=e148]
+        - generic [ref=e150]:
+          - article [ref=e151]:
+            - heading "진단 비용이 있나요?" [level=3] [ref=e152]
+            - paragraph [ref=e153]: 마케팅 진단은 비용 없이 진행됩니다.
+          - article [ref=e154]:
+            - heading "진단 후에는 무엇을 받나요?" [level=3] [ref=e155]
+            - paragraph [ref=e156]: 진단을 완료한 모든 사업자에게 진단 종료 후 24시간 안에 선택과 매출을 막는 핵심 문제 하나를 정리한 진단 노트와, 이를 해결할 3개월 목표·실행 방향·우선순위를 담은 제안서를 전달합니다.
+          - article [ref=e157]:
+            - heading "제안서를 받으면 계약해야 하나요?" [level=3] [ref=e158]
+            - paragraph [ref=e159]: 아닙니다. 진단과 제안서를 확인한 뒤 협업 여부는 자유롭게 결정할 수 있습니다.
+      - generic [ref=e163]:
+        - heading "잘 만들었다는 확신이 있다면, 이제 고객이 선택할 이유를 선명하게 만들 차례입니다." [level=2] [ref=e165]: 잘 만들었다는 확신이 있다면,이제 고객이 선택할 이유를 선명하게 만들 차례입니다.
+        - generic [ref=e166]:
+          - generic "예약 링크 준비 중" [ref=e167]: 마케팅 진단받기
+          - paragraph [ref=e170]: 60분 진단 · 24시간 내 진단 노트와 제안서
+    - contentinfo [ref=e171]:
+      - generic [ref=e173]:
+        - list [ref=e174]:
+          - listitem [ref=e175]:
+            - img "이퍼센트" [ref=e176]
+            - text: 이퍼센트 마케팅
+          - listitem [ref=e177]: (주)비에스브랜더
+          - listitem [ref=e178]: "대표 : 김지환"
+          - listitem [ref=e179]: "사업자등록번호 : 402-87-03145"
+          - listitem [ref=e180]: 서울특별시 영등포구 영신로 166
+          - listitem [ref=e181]:
+            - link "bsbrander@gmail.com" [ref=e182] [cursor=pointer]:
+              - /url: mailto:bsbrander@gmail.com
+          - listitem [ref=e183]: Copyright © 2percent, All rights reserved.
+        - navigation [ref=e184]:
+          - paragraph [ref=e185]:
+            - text: 대표전화
+            - link "010-2840-1608" [ref=e186] [cursor=pointer]:
+              - /url: tel:010-2840-1608

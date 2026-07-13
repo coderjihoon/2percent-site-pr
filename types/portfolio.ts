@@ -1,6 +1,8 @@
 export type PortfolioImage = {
   src: string;
   alt?: string;
+  width?: number;
+  height?: number;
 };
 
 export type Portfolio = {

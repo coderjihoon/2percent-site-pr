@@ -1,0 +1,418 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - link "Threads" [ref=e7] [cursor=pointer]:
+      - /url: /
+      - img "Threads" [ref=e9]
+    - generic [ref=e11]:
+      - link "홈" [ref=e13] [cursor=pointer]:
+        - /url: /
+        - img "홈" [ref=e17]
+      - link "검색" [ref=e20] [cursor=pointer]:
+        - /url: /search
+        - img "검색" [ref=e24]
+      - button "만들기" [ref=e27] [cursor=pointer]:
+        - img "만들기" [ref=e31]
+      - button "알림" [ref=e34] [cursor=pointer]:
+        - img "알림" [ref=e38]
+      - button "프로필" [ref=e41] [cursor=pointer]:
+        - img "프로필" [ref=e45]
+    - generic [ref=e48]:
+      - button "고정" [ref=e50] [cursor=pointer]:
+        - img "고정" [ref=e54]
+      - button "더 보기 더 보기" [ref=e56] [cursor=pointer]:
+        - generic [ref=e57]:
+          - img "더 보기" [ref=e59]
+          - img "더 보기" [ref=e63]
+  - generic [ref=e72]:
+    - generic [ref=e74]:
+      - generic [ref=e82]:
+        - button "돌아가기" [ref=e85] [cursor=pointer]:
+          - img "돌아가기" [ref=e89]
+        - link "열 제목" [ref=e92] [cursor=pointer]:
+          - /url: /@2percent__marketing
+          - heading "2percent__marketing" [level=1] [ref=e93]:
+            - generic [ref=e94]: 2percent__marketing
+      - region "칼럼 본문" [ref=e97]:
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - generic [ref=e100]:
+              - generic [ref=e101]:
+                - heading "이퍼센트 마케팅" [level=1] [ref=e102]
+                - generic [ref=e106]: 2percent__marketing
+              - button "2percent__marketing님의 프로필 사진" [ref=e108] [cursor=pointer]:
+                - img "2percent__marketing님의 프로필 사진" [ref=e111]
+            - generic [ref=e113]: 🚀 직접 만든 브랜드 500% 성장, 누적 매출 4억+ 🚀 평범한 브랜드에서 선택받는 2%로 💡 행동심리학으로 설계하는 마케팅 에이전시 🔻 자세한 문의는 DM으로
+            - link "마케팅" [ref=e117] [cursor=pointer]:
+              - /url: /search?q=%EB%A7%88%EC%BC%80%ED%8C%85&serp_type=tags&tag_id=18397864021012708
+              - generic [ref=e120]: 마케팅
+            - generic [ref=e121]:
+              - link "팔로워 1,218명" [ref=e124] [cursor=pointer]:
+                - /url: /login
+                - generic [ref=e126]: 팔로워 1,218명
+              - generic [ref=e127]:
+                - link "Instagram" [ref=e128] [cursor=pointer]:
+                  - /url: https://l.threads.com/?u=https%3A%2F%2Fwww.instagram.com%2F2percent__marketing%2F&e=AUAFDV2TP9QcyaP8XzmNyLS9YX_W7XmkMLsBFe4zIh9bGCfm6t9pshxC9KCN8_O1UKpeiRu3Yrj8a2hUNo0jbaXH3xbdjBSstsQI2_o83GwgflCR9vCbUymqIO2K27j7HENtdgdH95NkRfyz
+                  - img "Instagram" [ref=e130]
+                - button "더 보기" [ref=e133] [cursor=pointer]:
+                  - img "더 보기" [ref=e135]
+          - generic [ref=e141]:
+            - link "팔로우" [ref=e142] [cursor=pointer]:
+              - /url: /login?interaction_source=FOLLOW&show_choice_screen=false
+              - generic [ref=e143]: 팔로우
+            - link "언급" [ref=e144] [cursor=pointer]:
+              - /url: /login?interaction_source=OTHER&show_choice_screen=false
+              - generic [ref=e145]: 언급
+          - generic [ref=e146]:
+            - link "스레드" [ref=e149] [cursor=pointer]:
+              - /url: /@2percent__marketing
+              - generic [ref=e152]: 스레드
+            - link "답글" [ref=e156] [cursor=pointer]:
+              - /url: /@2percent__marketing/replies
+              - generic [ref=e159]: 답글
+            - link "미디어" [ref=e162] [cursor=pointer]:
+              - /url: /@2percent__marketing/media
+              - generic [ref=e165]: 미디어
+            - link "리포스트" [ref=e168] [cursor=pointer]:
+              - /url: /@2percent__marketing/reposts
+              - generic [ref=e171]: 리포스트
+          - generic [ref=e173]:
+            - generic [ref=e178] [cursor=pointer]:
+              - generic [ref=e180]:
+                - img "Pin icon" [ref=e182]
+                - generic [ref=e185]: 고정됨
+              - generic [ref=e186]:
+                - link "2percent__marketing님의 프로필 사진" [ref=e189]:
+                  - /url: /@2percent__marketing
+                  - img "2percent__marketing님의 프로필 사진" [ref=e191]
+                - generic [ref=e193]:
+                  - generic [ref=e194]:
+                    - link "2percent__marketing" [ref=e199]:
+                      - /url: /@2percent__marketing
+                      - generic [ref=e201]: 2percent__marketing
+                    - link "2026-05-24" [ref=e205]:
+                      - /url: /@2percent__marketing/post/DYucOaIGt3i
+                      - time [ref=e206]: 2026-05-24
+                  - generic [ref=e207]:
+                    - button "수정됨" [ref=e209]:
+                      - img "수정됨" [ref=e211]
+                    - button "더 보기" [ref=e214]:
+                      - img "더 보기" [ref=e216]
+                - generic [ref=e219]:
+                  - generic [ref=e220]:
+                    - generic [ref=e222]: 제품과 서비스에는 자신 있는데, 마케팅에 어려움을 겪는 대표님 계실까?
+                    - generic [ref=e224]: 매출을 올리려면 고객을 더 많이 데려와야 한다고 생각하기 쉬워.
+                    - generic [ref=e226]: 하지만 고객 수를 늘리지 않아도 더 높은 가격을 납득시키는 구조를 만들면 매출은 달라질 수 있어.
+                    - generic [ref=e228]: 우리는 직접 만든 브랜드로 1년 반 동안 고객 수를 유지하면서도 업계에서 가장 비싼 단가를 받은 경험이 있어.
+                    - generic [ref=e230]: 더 많이 노출되는 것보다 중요한 건, 더 비싸도 선택받을 이유를 갖추는 거야. ⠀ 🚀 ⠀ 혹시 좋은 제품을 갖고 있는데도 마케팅과 브랜딩이 어려운 대표님은 DM으로 편하게 연락 줘. ⠀ 고객들에게 선택받는 2% 브랜드로 만들어 보자.
+                  - generic [ref=e232]:
+                    - button "좋아요 199" [ref=e234]:
+                      - generic [ref=e236]:
+                        - img "좋아요" [ref=e237]
+                        - generic [ref=e241]: "199"
+                    - button "댓글 50" [ref=e243]:
+                      - generic [ref=e245]:
+                        - img "댓글" [ref=e246]
+                        - generic [ref=e250]: "50"
+                    - button "리포스트 99" [ref=e252]:
+                      - generic [ref=e254]:
+                        - img "리포스트" [ref=e255]
+                        - generic [ref=e260]: "99"
+                    - button "공유하기 3" [ref=e262]:
+                      - generic [ref=e264]:
+                        - img "공유하기" [ref=e265]
+                        - generic [ref=e269]: "3"
+            - generic [ref=e272]:
+              - generic [ref=e275] [cursor=pointer]:
+                - link "2percent__marketing님의 프로필 사진" [ref=e278]:
+                  - /url: /@2percent__marketing
+                  - img "2percent__marketing님의 프로필 사진" [ref=e280]
+                - generic [ref=e282]:
+                  - generic [ref=e283]:
+                    - link "2percent__marketing" [ref=e288]:
+                      - /url: /@2percent__marketing
+                      - generic [ref=e290]: 2percent__marketing
+                    - link "2일 전" [ref=e294]:
+                      - /url: /@2percent__marketing/post/DadyHBhE8g7
+                      - time [ref=e295]:
+                        - generic "2일 전" [ref=e297]: 2일
+                  - button "더 보기" [ref=e300]:
+                    - img "더 보기" [ref=e302]
+                - generic [ref=e306]:
+                  - generic [ref=e307]:
+                    - generic [ref=e309]: "'점심시간 카페 앞에서 손님이 줄을 보고 돌아섰어.'"
+                    - generic [ref=e311]: 그 손님을 붙잡으려면 모든 메뉴를 빨리 만들 필요는 없었어.
+                    - generic [ref=e313]: 스타벅스의 한 수는 빠른 메뉴를 따로 만든 거였어.
+                    - generic [ref=e315]: 다만 매장에 빠른 계산대를 만든 건 아니야.
+                    - generic [ref=e317]: 대상 음료를 앱, 사이렌 오더로 주문하면 빠르게 받을 수 있는 방식이야.
+                    - generic [ref=e319]: 2026년 4월 6일부터 전국 약 720개 매장에서 ‘패스트 서브’를 정식 운영했어.
+                    - generic [ref=e321]: 대상은 모든 음료가 아니었어.
+                    - generic [ref=e323]: 브루드 커피, 콜드 브루 같은 대상 음료 10종이었어.
+                    - generic [ref=e325]: 출근길이나 점심시간, 고객 머릿속엔 맛보다 먼저 이 말이 떠올라.
+                    - generic [ref=e327]: “지금 주문하면 늦겠다.”
+                    - generic [ref=e329]: 스타벅스는 그 순간에 “이건 빨리 받을 수 있다”는 선택지를 따로 만든 거야.
+                    - generic [ref=e331]: (댓글에 이어서)
+                  - generic [ref=e333]:
+                    - button "좋아요 4" [ref=e335]:
+                      - generic [ref=e337]:
+                        - img "좋아요" [ref=e338]
+                        - generic [ref=e342]: "4"
+                    - button "댓글 1" [ref=e344]:
+                      - generic [ref=e346]:
+                        - img "댓글" [ref=e347]
+                        - generic [ref=e351]: "1"
+                    - button "리포스트 1" [ref=e353]:
+                      - generic [ref=e355]:
+                        - img "리포스트" [ref=e356]
+                        - generic [ref=e361]: "1"
+                    - button "공유하기" [ref=e363]:
+                      - img "공유하기" [ref=e366]
+              - generic [ref=e370] [cursor=pointer]:
+                - link "2percent__marketing님의 프로필 사진" [ref=e373]:
+                  - /url: /@2percent__marketing
+                  - img "2percent__marketing님의 프로필 사진" [ref=e375]
+                - generic [ref=e377]:
+                  - generic [ref=e378]:
+                    - link "2percent__marketing" [ref=e383]:
+                      - /url: /@2percent__marketing
+                      - generic [ref=e385]: 2percent__marketing
+                    - link "2일 전" [ref=e389]:
+                      - /url: /@2percent__marketing/post/DadyHS9E2Qc
+                      - time [ref=e390]:
+                        - generic "2일 전" [ref=e392]: 2일
+                  - button "더 보기" [ref=e395]:
+                    - img "더 보기" [ref=e397]
+                - generic [ref=e400]:
+                  - generic [ref=e401]:
+                    - generic [ref=e403]: 지난 2년간 시범 운영한 ‘나우 브루잉’ 데이터에선
+                    - generic [ref=e405]: 해당 주문의 약 80%가 3분 이내 제공됐고,
+                    - generic [ref=e407]: 출근·점심 시간대 대기 시간이 평균 40초가량 줄었다고 소개됐어.
+                    - generic [ref=e409]: 고객 머릿속 문장이 바뀐 거야.
+                    - generic [ref=e411]: 전에는 “지금 주문하면 늦겠다.”
+                    - generic [ref=e413]: 후에는 “이 메뉴면 바로 받을 수 있겠다.”
+                    - generic [ref=e415]: 한 수는 전체 속도 개선이 아니었어.
+                    - generic [ref=e417]: 피크 시간대에 막히는 주문을 따로 빼내는 통로였어.
+                    - generic [ref=e419]: 내일 바로 빠른 주문 메뉴 3개를 정해봐.
+                    - generic [ref=e421]: 조건은 딱 3개야.
+                    - generic [ref=e423]: 1. 자주 나가고 2. 빨리 나오고 3. 품질이 흔들리지 않는 것
+                    - generic [ref=e425]: 그리고 메뉴판이나 주문 안내에 이렇게 붙여.
+                    - generic [ref=e427]: “바쁜 시간엔 이 선택이 가장 빨라요.”
+                    - generic [ref=e429]: 내 가게의 빠른 주문 메뉴 3개. 자주 나가고 / 빨리 나오고 / 품질이 흔들리지 않는 것.
+                  - generic [ref=e431]:
+                    - button "좋아요 4" [ref=e433]:
+                      - generic [ref=e435]:
+                        - img "좋아요" [ref=e436]
+                        - generic [ref=e440]: "4"
+                    - button "댓글" [ref=e442]:
+                      - img "댓글" [ref=e445]
+                    - button "리포스트" [ref=e448]:
+                      - img "리포스트" [ref=e451]
+                    - button "공유하기" [ref=e455]:
+                      - img "공유하기" [ref=e458]
+            - generic [ref=e462]:
+              - generic [ref=e465] [cursor=pointer]:
+                - link "2percent__marketing님의 프로필 사진" [ref=e468]:
+                  - /url: /@2percent__marketing
+                  - img "2percent__marketing님의 프로필 사진" [ref=e470]
+                - generic [ref=e472]:
+                  - generic [ref=e473]:
+                    - link "2percent__marketing" [ref=e478]:
+                      - /url: /@2percent__marketing
+                      - generic [ref=e480]: 2percent__marketing
+                    - link "4일 전" [ref=e484]:
+                      - /url: /@2percent__marketing/post/DaXpZesmiCK
+                      - time [ref=e485]:
+                        - generic "4일 전" [ref=e487]: 4일
+                  - button "더 보기" [ref=e490]:
+                    - img "더 보기" [ref=e492]
+                - generic [ref=e496]:
+                  - generic [ref=e497]:
+                    - generic [ref=e499]: "'온라인에서 잘 팔리는 브랜드도 왜 굳이 매장에 나와야 할까?'"
+                    - generic [ref=e501]: 무신사의 한 수는 팝업을 연 게 아니었어.
+                    - generic [ref=e503]: 고객을 새로 모은 게 아니라, 이미 모인 자리로 들어간 거였어.
+                    - generic [ref=e505]: 무신사는 대구 동성로, 무신사 스토어 대구에서 ‘소담상회 서머 페스타’를 열었어.
+                    - generic [ref=e507]: 온라인 중심의 신진 소상공인 브랜드 8개가 한자리에 섰어.
+                    - generic [ref=e509]: 패션, 잡화, 뷰티, 슈즈 브랜드였고 상품 전시와 참여형 이벤트도 붙었어.
+                    - generic [ref=e511]: 근데 이 팝업의 핵심은 장소보다 타이밍이었어.
+                    - generic [ref=e513]: 연중 최대 할인 행사인 ‘무진장 2026 여름 블랙프라이데이’와 같은 흐름에 세운 거야.
+                    - generic [ref=e515]: (댓글에 이어서)
+                  - generic [ref=e517]:
+                    - button "좋아요 6" [ref=e519]:
+                      - generic [ref=e521]:
+                        - img "좋아요" [ref=e522]
+                        - generic [ref=e526]: "6"
+                    - button "댓글 1" [ref=e528]:
+                      - generic [ref=e530]:
+                        - img "댓글" [ref=e531]
+                        - generic [ref=e535]: "1"
+                    - button "리포스트 1" [ref=e537]:
+                      - generic [ref=e539]:
+                        - img "리포스트" [ref=e540]
+                        - generic [ref=e545]: "1"
+                    - button "공유하기" [ref=e547]:
+                      - img "공유하기" [ref=e550]
+              - generic [ref=e554] [cursor=pointer]:
+                - link "2percent__marketing님의 프로필 사진" [ref=e557]:
+                  - /url: /@2percent__marketing
+                  - img "2percent__marketing님의 프로필 사진" [ref=e559]
+                - generic [ref=e561]:
+                  - generic [ref=e562]:
+                    - link "2percent__marketing" [ref=e567]:
+                      - /url: /@2percent__marketing
+                      - generic [ref=e569]: 2percent__marketing
+                    - link "4일 전" [ref=e573]:
+                      - /url: /@2percent__marketing/post/DaXpZz2mq5M
+                      - time [ref=e574]:
+                        - generic "4일 전" [ref=e576]: 4일
+                  - button "더 보기" [ref=e579]:
+                    - img "더 보기" [ref=e581]
+                - generic [ref=e584]:
+                  - generic [ref=e585]:
+                    - generic [ref=e587]: 무신사 발표 기준, 팝업 오픈 첫날 무신사 스토어 대구 팝업존에는 약 2,200명이 방문했어.
+                    - generic [ref=e589]: 손님 머릿속 문장은 이렇게 바뀐 거야.
+                    - generic [ref=e591]: 전에는 “언젠가 사볼까?”
+                    - generic [ref=e593]: 후에는 “온 김에 사자.”
+                    - generic [ref=e595]: 작은 브랜드가 사람을 처음부터 모으려 하면 돈도 힘도 많이 들어.
+                    - generic [ref=e597]: 근데 이미 살 마음으로 들어온 사람들 앞에 서면 시작점이 달라져.
+                    - generic [ref=e599]: 팝업이 중요한 게 아니야.
+                    - generic [ref=e601]: 내 제품을 어떤 흐름 위에 올려놓느냐가 중요해.
+                    - generic [ref=e603]: 사장님이 이번 주에 써먹는다면, 고객을 처음부터 모으려 하지 말고 이미 모여 있는 남의 자리를 하나 찾아봐.
+                    - generic [ref=e605]: 옆 가게 매대 한 칸. 지역 마켓 부스. 플랫폼 기획전.
+                    - generic [ref=e607]: 그리고 DM 하나 보내.
+                    - generic [ref=e609]: “저희 제품, 이번 행사에 한 칸만 같이 놓을 수 있을까요?”
+                    - generic [ref=e611]: 사장님 고객이 이미 모여 있는 곳, 어디야?
+                  - generic [ref=e613]:
+                    - button "좋아요 4" [ref=e615]:
+                      - generic [ref=e617]:
+                        - img "좋아요" [ref=e618]
+                        - generic [ref=e622]: "4"
+                    - button "댓글" [ref=e624]:
+                      - img "댓글" [ref=e627]
+                    - button "리포스트 1" [ref=e630]:
+                      - generic [ref=e632]:
+                        - img "리포스트" [ref=e633]
+                        - generic [ref=e638]: "1"
+                    - button "공유하기" [ref=e640]:
+                      - img "공유하기" [ref=e643]
+            - generic [ref=e647]:
+              - generic [ref=e650] [cursor=pointer]:
+                - link "2percent__marketing님의 프로필 사진" [ref=e653]:
+                  - /url: /@2percent__marketing
+                  - img "2percent__marketing님의 프로필 사진" [ref=e655]
+                - generic [ref=e657]:
+                  - generic [ref=e658]:
+                    - link "2percent__marketing" [ref=e663]:
+                      - /url: /@2percent__marketing
+                      - generic [ref=e665]: 2percent__marketing
+                    - link "5일 전" [ref=e669]:
+                      - /url: /@2percent__marketing/post/DaUW6t5Go5Y
+                      - time [ref=e670]:
+                        - generic "5일 전" [ref=e672]: 5일
+                  - button "더 보기" [ref=e675]:
+                    - img "더 보기" [ref=e677]
+                - generic [ref=e681]:
+                  - generic [ref=e682]:
+                    - generic [ref=e684]: "'아이스크림 회사가 빵집을 열었어. 간판엔 since 1983.'"
+                    - generic [ref=e686]: 그냥 신제품 진열대가 아니었어.
+                    - generic [ref=e688]: 롯데웰푸드는 돼지바빵을 팔면서 서울 관악구 샤로수길 근처에 ‘돼지바 빵집 since 1983’ 팝업을 열었어.
+                    - generic [ref=e690]: 돼지바는 1983년에 나온 장수 브랜드잖아.
+                    - generic [ref=e692]: 근데 이번엔 아이스크림이 아니라 빵집 콘셉트로 바꾼 거야.
+                    - generic [ref=e694]: 현장에는 뽑기 기계가 있었어.
+                    - generic [ref=e696]: 손님이 토핑을 뽑으면 그 토핑과 돼지바빵을 같이 받았어.
+                    - generic [ref=e698]: 초코펜으로 모나카 과자 겉면을 꾸미는 체험도 있었고.
+                    - generic [ref=e700]: 손님은 제품을 본 게 아니라, 자기 손으로 돼지바빵을 만든 거야.
+                    - generic [ref=e702]: (댓글에 이어서)
+                  - generic [ref=e704]:
+                    - button "좋아요 10" [ref=e706]:
+                      - generic [ref=e708]:
+                        - img "좋아요" [ref=e709]
+                        - generic [ref=e713]: "10"
+                    - button "댓글 1" [ref=e715]:
+                      - generic [ref=e717]:
+                        - img "댓글" [ref=e718]
+                        - generic [ref=e722]: "1"
+                    - button "리포스트 2" [ref=e724]:
+                      - generic [ref=e726]:
+                        - img "리포스트" [ref=e727]
+                        - generic [ref=e732]: "2"
+                    - button "공유하기" [ref=e734]:
+                      - img "공유하기" [ref=e737]
+              - generic [ref=e741] [cursor=pointer]:
+                - link "2percent__marketing님의 프로필 사진" [ref=e744]:
+                  - /url: /@2percent__marketing
+                  - img "2percent__marketing님의 프로필 사진" [ref=e746]
+                - generic [ref=e748]:
+                  - generic [ref=e749]:
+                    - link "2percent__marketing" [ref=e754]:
+                      - /url: /@2percent__marketing
+                      - generic [ref=e756]: 2percent__marketing
+                    - link "5일 전" [ref=e760]:
+                      - /url: /@2percent__marketing/post/DaUW7HkGnV2
+                      - time [ref=e761]:
+                        - generic "5일 전" [ref=e763]: 5일
+                  - button "더 보기" [ref=e766]:
+                    - img "더 보기" [ref=e768]
+                - generic [ref=e771]:
+                  - generic [ref=e772]:
+                    - generic [ref=e774]: 롯데웰푸드 발표 기준, 개장 10일 만에 누적 방문객 1만 2천 명을 넘겼고, 현장 방문객 약 73%가 커스텀 돼지바빵 만들기에 참여했어.
+                    - generic [ref=e776]: ‘밤티 돼지바빵 꾸미기 콘테스트’에도 약 3천 명이 참여했어.
+                    - generic [ref=e778]: 손님 머릿속 문장이 바뀐 거야.
+                    - generic [ref=e780]: 전에는 “돼지바가 빵으로 나왔네.”
+                    - generic [ref=e782]: 후에는 “내가 만든 돼지바빵 올려야겠다.”
+                    - generic [ref=e784]: 한 수는 포토존이 아니었어.
+                    - generic [ref=e786]: 손님 손에 들어간 제작권이었어.
+                    - generic [ref=e788]: 신제품 옆에 설명을 더 붙이기 전에, 고객이 고를 수 있는 걸 먼저 줘봐.
+                    - generic [ref=e790]: 토핑 3개. 소스 3개. 이름표 문구 3개.
+                    - generic [ref=e792]: 하나를 고르게 하고, 직원이 그 자리에서 붙여줘.
+                    - generic [ref=e794]: 그리고 마지막에 “오늘 고른 조합 이름을 붙여주세요”라고 해.
+                    - generic [ref=e796]: 지금 사장님 가게에서, 손님이 직접 고르는 게 몇 개나 돼?
+                  - generic [ref=e798]:
+                    - button "좋아요 7" [ref=e800]:
+                      - generic [ref=e802]:
+                        - img "좋아요" [ref=e803]
+                        - generic [ref=e807]: "7"
+                    - button "댓글" [ref=e809]:
+                      - img "댓글" [ref=e812]
+                    - button "리포스트 2" [ref=e815]:
+                      - generic [ref=e817]:
+                        - img "리포스트" [ref=e818]
+                        - generic [ref=e823]: "2"
+                    - button "공유하기" [ref=e825]:
+                      - img "공유하기" [ref=e828]
+            - status "읽어들이는 중..." [ref=e833]:
+              - img "읽어들이는 중..." [ref=e834]
+          - generic [ref=e844]:
+            - generic [ref=e845]: 로그인하여 2percent__marketing님의 소식을 더 확인해보세요.
+            - link "로그인" [ref=e847] [cursor=pointer]:
+              - /url: /login?show_choice_screen=false
+              - generic [ref=e848]: 로그인
+    - generic [ref=e849]:
+      - generic [ref=e850]:
+        - generic [ref=e851]: Threads에 로그인 또는 가입하기
+        - generic [ref=e852]: 사람들의 이야기를 확인하고 대화에 참여해보세요.
+        - button "Instagram 읽어들이는 중... 읽어들이는 중..." [ref=e853] [cursor=pointer]:
+          - generic [ref=e854]:
+            - img "Instagram" [ref=e855]
+            - generic [ref=e857]:
+              - status "읽어들이는 중..." [ref=e858]
+              - status "읽어들이는 중..." [ref=e859]
+        - link "사용자 이름으로 로그인" [ref=e861] [cursor=pointer]:
+          - /url: /login?show_choice_screen=false
+      - contentinfo [ref=e862]:
+        - list [ref=e863]:
+          - listitem [ref=e864]:
+            - generic [ref=e865]: © 2026
+          - listitem [ref=e866]:
+            - link "Threads 약관" [ref=e868] [cursor=pointer]:
+              - /url: https://l.threads.com/?u=https%3A%2F%2Fhelp.instagram.com%2F769983657850450&e=AUAFDV2TP9QcyaP8XzmNyLS9YX_W7XmkMLsBFe4zIh9bGCfm6t9pshxC9KCN8_O1UKpeiRu3Yrj8a2hUNo0jbaXH3xbdjBSstsQI2_o83GwgflCR9vCbUymqIO2K27j7HENtdgdH95NkRfyz
+          - listitem [ref=e869]:
+            - link "개인정보처리방침" [ref=e871] [cursor=pointer]:
+              - /url: https://l.threads.com/?u=https%3A%2F%2Fhelp.instagram.com%2F515230437301944&e=AUAFDV2TP9QcyaP8XzmNyLS9YX_W7XmkMLsBFe4zIh9bGCfm6t9pshxC9KCN8_O1UKpeiRu3Yrj8a2hUNo0jbaXH3xbdjBSstsQI2_o83GwgflCR9vCbUymqIO2K27j7HENtdgdH95NkRfyz
+          - listitem [ref=e872]:
+            - link "소비자 건강 개인정보처리방침" [ref=e874] [cursor=pointer]:
+              - /url: https://l.threads.com/?u=https%3A%2F%2Fwww.instagram.com%2Flegal%2Fprivacy%2Fhealth_privacy_policy%2F&e=AUAFDV2TP9QcyaP8XzmNyLS9YX_W7XmkMLsBFe4zIh9bGCfm6t9pshxC9KCN8_O1UKpeiRu3Yrj8a2hUNo0jbaXH3xbdjBSstsQI2_o83GwgflCR9vCbUymqIO2K27j7HENtdgdH95NkRfyz
+          - listitem [ref=e875]:
+            - link "쿠키 정책" [ref=e877] [cursor=pointer]:
+              - /url: https://l.threads.com/?u=https%3A%2F%2Fhelp.instagram.com%2F1896641480634370%2F&e=AUAFDV2TP9QcyaP8XzmNyLS9YX_W7XmkMLsBFe4zIh9bGCfm6t9pshxC9KCN8_O1UKpeiRu3Yrj8a2hUNo0jbaXH3xbdjBSstsQI2_o83GwgflCR9vCbUymqIO2K27j7HENtdgdH95NkRfyz
+          - listitem [ref=e878]:
+            - button "문제 신고" [ref=e879] [cursor=pointer]:
+              - generic [ref=e880]: 문제 신고

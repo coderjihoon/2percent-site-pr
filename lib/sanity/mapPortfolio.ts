@@ -46,7 +46,14 @@ function mapImage(
     const src = getImageUrl(image);
     if (!src) return undefined;
 
-    return { src, alt: fallbackAlt };
+    const dimensions = src.match(/-(\d+)x(\d+)\.[a-z]+(?:\?|$)/i);
+
+    return {
+      src,
+      alt: fallbackAlt,
+      width: dimensions ? Number(dimensions[1]) : undefined,
+      height: dimensions ? Number(dimensions[2]) : undefined,
+    };
   } catch {
     return undefined;
   }

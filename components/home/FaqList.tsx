@@ -24,7 +24,9 @@ export default function FaqList({ faqs }: { faqs: readonly Faq[] }) {
                 aria-expanded={isOpen}
                 aria-controls={answerId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-7 text-left text-base font-medium transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:py-9 md:text-lg"
+                className={`grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-6 pt-7 text-left text-base font-medium transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:pt-9 md:text-lg ${
+                  isOpen ? "pb-1 md:pb-2" : "pb-7 md:pb-9"
+                }`}
               >
                 <span>{faq.question}</span>
                 <span
@@ -36,7 +38,7 @@ export default function FaqList({ faqs }: { faqs: readonly Faq[] }) {
               </button>
             </h3>
             {isOpen ? (
-              <div id={answerId} className="mt-4 md:mt-5">
+              <div id={answerId} className="pb-5">
                 <p className="max-w-3xl text-sm leading-7 text-foreground-muted md:text-base md:leading-8">
                   {faq.answer}
                 </p>

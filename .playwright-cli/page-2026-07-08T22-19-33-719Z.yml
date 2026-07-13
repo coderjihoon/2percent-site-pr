@@ -1,0 +1,146 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - img "이퍼센트" [ref=f7e3]
+    - paragraph [ref=f7e6]: 2%
+  - banner [ref=f7e7]:
+    - generic [ref=f7e8]:
+      - link "이퍼센트" [ref=f7e9] [cursor=pointer]:
+        - /url: /
+        - img "이퍼센트" [ref=f7e10]
+      - button "Open menu" [ref=f7e12]
+    - generic:
+      - navigation:
+        - link:
+          - /url: /work
+          - text: Works
+        - link:
+          - /url: /contact
+          - text: Contact
+  - generic [ref=f7e17]:
+    - main [ref=f7e18]:
+      - generic [ref=f7e21]:
+        - paragraph [ref=f7e23]: 2percent brand strategy
+        - generic [ref=f7e25]:
+          - paragraph [ref=f7e26]: 좋은 제품이 가격으로만 비교될 때, 필요한 것은 더 큰 광고가 아니라 선택받을 이유를 보이게 만드는 구조입니다.
+          - heading "Beyond average, into choice" [level=1] [ref=f7e27]:
+            - text: Beyond
+            - text: average,
+            - text: into
+            - text: choice
+        - generic [ref=f7e28]:
+          - generic [ref=f7e29]:
+            - paragraph [ref=f7e30]: 단 2%, 고객에게 선택받는 브랜드로 만듭니다.
+            - paragraph [ref=f7e31]: 제품력과 대표님의 경험이 고객에게 충분히 보이도록, 브랜드의 기준과 표현, 문의 흐름을 함께 정리합니다.
+          - link "브랜드 진단 문의하기" [ref=f7e32] [cursor=pointer]:
+            - /url: /contact
+            - generic [ref=f7e33]: 브랜드 진단 문의하기
+      - generic [ref=f7e36]:
+        - paragraph [ref=f7e38]: The problem
+        - generic [ref=f7e39]:
+          - heading "좋은 제품이 평균처럼 보이는 순간" [level=2] [ref=f7e40]:
+            - text: 좋은 제품이
+            - text: 평균처럼 보이는 순간
+          - generic [ref=f7e41]:
+            - paragraph [ref=f7e42]: 고객은 제품만 보고 결정하지 않습니다. 보이는 말, 가격을 설명하는 방식, 후기와 포트폴리오의 순서, 문의 전까지의 경험을 함께 보고 판단합니다. 이 구조가 약하면 좋은 제품도 평균처럼 보입니다.
+            - generic [ref=f7e43]:
+              - paragraph [ref=f7e44]: Not more noise.
+              - paragraph [ref=f7e45]: 더 많이 노출되기 전에, 먼저 다르게 선택될 기준을 만들어야 합니다.
+      - generic [ref=f7e47]:
+        - generic [ref=f7e48]:
+          - paragraph [ref=f7e49]: Shift the standard
+          - heading "노출보다 중요한 것은 가격을 납득시키는 브랜드 구조입니다." [level=2] [ref=f7e50]
+        - generic [ref=f7e51]:
+          - paragraph [ref=f7e52]: 2percent는 더 많이 알리는 일보다 먼저, 더 비싸도 선택할 이유를 만듭니다.
+          - list [ref=f7e53]:
+            - listitem [ref=f7e54]:
+              - generic [ref=f7e55]: "01"
+              - generic [ref=f7e56]: 가격을 말하기 전에 신뢰를 먼저 보이게 합니다.
+            - listitem [ref=f7e57]:
+              - generic [ref=f7e58]: "02"
+              - generic [ref=f7e59]: 대표님의 강점을 고객이 이해하는 언어로 바꿉니다.
+            - listitem [ref=f7e60]:
+              - generic [ref=f7e61]: "03"
+              - generic [ref=f7e62]: 문의 전까지의 판단 순서를 의도적으로 설계합니다.
+      - generic [ref=f7e64]:
+        - generic [ref=f7e65]:
+          - paragraph [ref=f7e66]: What we organize
+          - paragraph [ref=f7e67]: 흩어진 장점을 네 가지 기준으로 재배열합니다.
+        - generic [ref=f7e69]:
+          - article [ref=f7e70]:
+            - generic [ref=f7e71]: "01"
+            - heading "포지셔닝" [level=3] [ref=f7e72]
+            - paragraph [ref=f7e73]: 누구에게, 어떤 이유로 선택되어야 하는지 먼저 정리합니다.
+          - article [ref=f7e74]:
+            - generic [ref=f7e75]: "02"
+            - heading "메시지" [level=3] [ref=f7e76]
+            - paragraph [ref=f7e77]: 대표님의 강점이 고객 언어로 이해되도록 문장을 다듬습니다.
+          - article [ref=f7e78]:
+            - generic [ref=f7e79]: "03"
+            - heading "시각적 신뢰" [level=3] [ref=f7e80]
+            - paragraph [ref=f7e81]: 첫인상에서 가격과 품질을 납득시키는 기준을 만듭니다.
+          - article [ref=f7e82]:
+            - generic [ref=f7e83]: "04"
+            - heading "전환 흐름" [level=3] [ref=f7e84]
+            - paragraph [ref=f7e85]: 관심이 문의로 이어지도록 고객의 판단 순서를 설계합니다.
+      - generic [ref=f7e86]:
+        - generic [ref=f7e87]:
+          - generic [ref=f7e88]:
+            - paragraph [ref=f7e89]: Selected work
+            - heading "실제로 정리한 브랜드의 결과" [level=2] [ref=f7e90]
+          - link "전체 작업 보기" [ref=f7e91] [cursor=pointer]:
+            - /url: /work
+            - generic [ref=f7e92]: 전체 작업 보기
+        - generic [ref=f7e95]:
+          - link "01 웍시(Worksy) | 저소음 키보드를 ‘뮤트톤 키보드’로 재정의한 데스크 취향 브랜딩 프로젝트 웍시(Worksy) 키보드 / 2026 EWEADN X87 키보드 웍시(Worksy) | 저소음 키보드를 ‘뮤트톤 키보드’로 재정의한 데스크 취향 브랜딩 프로젝트" [ref=f7e96] [cursor=pointer]:
+            - /url: /worksy
+            - generic [ref=f7e97]: "01"
+            - generic [ref=f7e98]:
+              - generic [ref=f7e99]: 웍시(Worksy) | 저소음 키보드를 ‘뮤트톤 키보드’로 재정의한 데스크 취향 브랜딩 프로젝트
+              - generic [ref=f7e100]: 웍시(Worksy) 키보드 / 2026
+              - generic [ref=f7e101]: EWEADN X87 키보드
+            - img "웍시(Worksy) | 저소음 키보드를 ‘뮤트톤 키보드’로 재정의한 데스크 취향 브랜딩 프로젝트" [ref=f7e103]
+          - link "02 에메랄드 | 공간의 강점을 고객이 예약하고 싶게 느끼도록 재설계한 SNS 브랜딩 개선 프로젝트 에메랄드 와인바 / 2026 에메랄드 합정 에메랄드 | 공간의 강점을 고객이 예약하고 싶게 느끼도록 재설계한 SNS 브랜딩 개선 프로젝트" [ref=f7e104] [cursor=pointer]:
+            - /url: /emerald-winebar
+            - generic [ref=f7e105]: "02"
+            - generic [ref=f7e106]:
+              - generic [ref=f7e107]: 에메랄드 | 공간의 강점을 고객이 예약하고 싶게 느끼도록 재설계한 SNS 브랜딩 개선 프로젝트
+              - generic [ref=f7e108]: 에메랄드 와인바 / 2026
+              - generic [ref=f7e109]: 에메랄드 합정
+            - img "에메랄드 | 공간의 강점을 고객이 예약하고 싶게 느끼도록 재설계한 SNS 브랜딩 개선 프로젝트" [ref=f7e111]
+          - link "03 공원갈비 부산 용호동점 | 고기의 맛과 진정성이 직관적으로 느껴지도록 재설계한 삼겹살 브랜딩 개선 프로젝트 공원갈비 부산 용호동점 / 2026 공원갈비 용호동본점 (삼겹살, 갈비) 공원갈비 부산 용호동점 | 고기의 맛과 진정성이 직관적으로 느껴지도록 재설계한 삼겹살 브랜딩 개선 프로젝트" [ref=f7e112] [cursor=pointer]:
+            - /url: /gongwon-galbi
+            - generic [ref=f7e113]: "03"
+            - generic [ref=f7e114]:
+              - generic [ref=f7e115]: 공원갈비 부산 용호동점 | 고기의 맛과 진정성이 직관적으로 느껴지도록 재설계한 삼겹살 브랜딩 개선 프로젝트
+              - generic [ref=f7e116]: 공원갈비 부산 용호동점 / 2026
+              - generic [ref=f7e117]: 공원갈비 용호동본점 (삼겹살, 갈비)
+            - img "공원갈비 부산 용호동점 | 고기의 맛과 진정성이 직관적으로 느껴지도록 재설계한 삼겹살 브랜딩 개선 프로젝트" [ref=f7e119]
+      - generic [ref=f7e122]:
+        - paragraph [ref=f7e124]: Brand diagnosis
+        - generic [ref=f7e125]:
+          - heading "평균처럼 보이는 순간부터 다시 설계합니다." [level=2] [ref=f7e126]
+          - generic [ref=f7e127]:
+            - paragraph [ref=f7e128]: 지금의 브랜드가 가격, 신뢰, 문의 전환을 충분히 설명하고 있는지 함께 점검해 보겠습니다.
+            - link "브랜드 진단 문의하기" [ref=f7e129] [cursor=pointer]:
+              - /url: /contact
+              - generic [ref=f7e130]: 브랜드 진단 문의하기
+    - contentinfo [ref=f7e132]:
+      - generic [ref=f7e134]:
+        - list [ref=f7e135]:
+          - listitem [ref=f7e136]:
+            - img "이퍼센트" [ref=f7e137]
+            - text: 이퍼센트 마케팅
+          - listitem [ref=f7e138]: (주)비에스브랜더
+          - listitem [ref=f7e139]: "대표 : 김지환"
+          - listitem [ref=f7e140]: "사업자등록번호 : 402-87-03145"
+          - listitem [ref=f7e141]: 서울특별시 영등포구 영신로 166
+          - listitem [ref=f7e142]:
+            - link "bsbrander@gmail.com" [ref=f7e143] [cursor=pointer]:
+              - /url: mailto:bsbrander@gmail.com
+          - listitem [ref=f7e144]: Copyright © 2percent, All rights reserved.
+        - navigation [ref=f7e145]:
+          - paragraph [ref=f7e146]:
+            - text: 대표전화
+            - link "010-2840-1608" [ref=f7e147] [cursor=pointer]:
+              - /url: tel:010-2840-1608
+  - alert [ref=f7e148]

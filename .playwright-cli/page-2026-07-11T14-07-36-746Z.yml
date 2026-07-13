@@ -1,0 +1,231 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - img "이퍼센트" [ref=f5e3]
+    - paragraph [ref=f5e6]: 2%
+  - banner [ref=f5e7]:
+    - generic [ref=f5e8]:
+      - link [ref=f5e9] [cursor=pointer]:
+        - /url: /
+        - img "이퍼센트" [ref=f5e10]
+      - navigation [ref=f5e12]:
+        - link "Works" [ref=f5e13] [cursor=pointer]:
+          - /url: /work
+        - link "Contact" [ref=f5e14] [cursor=pointer]:
+          - /url: /contact
+  - generic [ref=f5e16]:
+    - main [ref=f5e17]:
+      - article [ref=f5e18]:
+        - generic [ref=f5e19]:
+          - img "마케팅 진단을 진행하는 이퍼센트" [ref=f5e20]
+          - generic [ref=f5e22]:
+            - paragraph [ref=f5e23]: 잘 만드는 일과, 잘 파는 일은 다릅니다.
+            - heading "잘 만든 이유를, 고객이 선택할 이유로." [level=1] [ref=f5e24]: 잘 만든 이유를,고객이 선택할 이유로.
+            - paragraph [ref=f5e25]: 이퍼센트는 잘 만든 제품·공간·서비스가 고객에게 발견되고,이해되고, 선택되기까지의 마케팅을 설계하고 실행합니다.
+            - generic [ref=f5e26]:
+              - generic "예약 링크 준비 중" [ref=f5e27]:
+                - text: 마케팅 진단받기
+                - generic [ref=f5e28]: ↗
+              - paragraph [ref=f5e29]: 60분 진단 · 24시간 내 진단 노트와 제안서
+          - paragraph [ref=f5e30]: 노크노크 2년 직접 운영 · 누적 매출 5억+
+        - generic [ref=f5e32]:
+          - paragraph [ref=f5e33]: 01. The problem
+          - generic [ref=f5e34]:
+            - heading "제품은 완성됐는데, 선택할 이유는 아직 확실하지 않을 수 있습니다." [level=2] [ref=f5e35]: 제품은 완성됐는데,선택할 이유는 아직 확실하지 않을 수 있습니다.
+            - generic [ref=f5e36]:
+              - paragraph [ref=f5e37]: 제품에는 자신 있는데 설명할수록 말은 길어집니다. 콘텐츠는 쌓이고 광고비는 나가는데, 무엇이 고객을 움직였는지는 알기 어렵습니다.
+              - paragraph [ref=f5e38]: 문제는 더 많이 알리는 것이 아닐 수 있습니다. 누구에게 왜 필요한지, 왜 지금 선택해야 하는지가 먼저 보여야 합니다.
+              - paragraph [ref=f5e39]: 좋다고 해서 저절로 선택되지는 않습니다.고객이 선택할 이유가 보여야 움직입니다.
+        - generic [ref=f5e41]:
+          - paragraph [ref=f5e42]: 02. How we work
+          - generic [ref=f5e43]:
+            - generic [ref=f5e44]:
+              - heading "실행을 늘리기 전에, 선택이 멈춘 지점부터 찾습니다." [level=2] [ref=f5e45]: 실행을 늘리기 전에,선택이 멈춘 지점부터 찾습니다.
+              - paragraph [ref=f5e46]: 잘 만든 이유가 고객의 선택 이유가 되도록 잘 팔리는 마케팅을 다시 설계합니다.
+            - generic [ref=f5e47]:
+              - article [ref=f5e48]:
+                - generic [ref=f5e49]: "01"
+                - generic [ref=f5e50]:
+                  - heading "한 문장으로 정합니다." [level=3] [ref=f5e51]
+                  - paragraph [ref=f5e52]: 누구에게 왜 필요한지, 고객이 선택해야 할 이유를 선명하게 만듭니다.
+              - article [ref=f5e53]:
+                - generic [ref=f5e54]: "02"
+                - generic [ref=f5e55]:
+                  - heading "모든 접점에서 증명합니다." [level=3] [ref=f5e56]
+                  - paragraph [ref=f5e57]: 가격·구성·혜택·콘텐츠·상세페이지·홈페이지·광고가 같은 이유를 말하게 합니다.
+              - article [ref=f5e58]:
+                - generic [ref=f5e59]: "03"
+                - generic [ref=f5e60]:
+                  - heading "결과로 다음 행동을 정합니다." [level=3] [ref=f5e61]
+                  - paragraph [ref=f5e62]: 가설을 세우고 실행한 뒤, 반응을 확인해 다음 우선순위를 결정합니다.
+        - generic [ref=f5e63]:
+          - generic [ref=f5e64]:
+            - paragraph [ref=f5e65]: 03. Experience & cases
+            - generic [ref=f5e66]:
+              - heading "직접 팔아본 경험에서, 선택이 매출이 되는 과정을 배웠습니다." [level=2] [ref=f5e67]: 직접 팔아본 경험에서,선택이 매출이 되는 과정을 배웠습니다.
+              - paragraph [ref=f5e68]: 이퍼센트는 조언만 해온 팀이 아닙니다. 노크노크를 2년간 직접 운영해 누적 매출 5억+를 만들었고, 이 경험을 만든 대표가 모든 마케팅 진단을 직접 진행합니다.
+          - generic [ref=f5e70]:
+            - generic "이퍼센트 운영 및 개선 사례" [ref=f5e71]:
+              - article [ref=f5e72]:
+                - generic [ref=f5e73]:
+                  - generic [ref=f5e74]:
+                    - paragraph [ref=f5e75]: 직접 운영 사례
+                    - heading "노크노크" [level=3] [ref=f5e76]
+                  - generic [ref=f5e77]: 01 / 03
+                - generic [ref=f5e78]:
+                  - paragraph [ref=f5e79]: 2년 직접 운영 · 누적 매출 5억+
+                  - paragraph [ref=f5e80]: 참여 멤버 1,000명+ · 한 기수 200명+ · 추천지수 96%
+                  - paragraph [ref=f5e82]: 책과 질문을 중심으로 한 독서 경험을 고객이 비용을 내고 계속 참여하고 싶은 브랜드로 만들며, 발견부터 선택·참여·재구매까지의 전 과정을 직접 운영했습니다.
+                  - generic [ref=f5e83]: 사례 페이지 준비 중
+              - article [ref=f5e85]:
+                - generic [ref=f5e86]:
+                  - generic [ref=f5e87]:
+                    - paragraph [ref=f5e88]: 검증된 성과 사례
+                    - heading "공원갈비" [level=3] [ref=f5e89]
+                  - generic [ref=f5e90]: 02 / 03
+                - generic [ref=f5e91]:
+                  - paragraph [ref=f5e92]: 9일간 광고비 24만 원으로, 네이버 플레이스 방문 1,903회를 만들었습니다.
+                  - generic [ref=f5e93]:
+                    - paragraph [ref=f5e94]:
+                      - strong [ref=f5e95]: 출발점
+                      - text: 고기의 맛과 품질에 대한 만족도는 높았지만, 복잡한 메뉴판과 어수선한 플레이스 사진 때문에 강점이 고객에게 직관적으로 전달되지 않았습니다.
+                    - paragraph [ref=f5e96]:
+                      - strong [ref=f5e97]: 진단
+                      - text: 유입만 늘리는 것으로는 부족했습니다. 고객이 방문하고 주문하기 직전에 보는 메뉴판과 대표 사진까지 함께 바꿔야 했습니다.
+                    - paragraph [ref=f5e98]:
+                      - strong [ref=f5e99]: 실행
+                      - text: 네이버 플레이스 유입 광고를 세팅하고, 메뉴판을 전면 재설계한 뒤 플레이스 대표 사진을 교체했습니다.
+                    - paragraph [ref=f5e100]:
+                      - strong [ref=f5e101]: 결과
+                      - text: 9일 · 광고비 24만 원 · 네이버 플레이스 방문 1,903회 · 플레이스 방문당 광고비 126원
+                  - link "공원갈비 사례 보기" [ref=f5e103] [cursor=pointer]:
+                    - /url: /gongwon-galbi
+              - article [ref=f5e106]:
+                - generic [ref=f5e107]:
+                  - generic [ref=f5e108]:
+                    - paragraph [ref=f5e109]: 개선 사례 · 현재 실행·검증 중
+                    - heading "웍시" [level=3] [ref=f5e110]
+                  - generic [ref=f5e111]: 03 / 03
+                - generic [ref=f5e112]:
+                  - paragraph [ref=f5e113]: 저소음 키보드를 ‘뮤트톤 키보드’로 재정의했습니다.
+                  - generic [ref=f5e114]:
+                    - paragraph [ref=f5e115]:
+                      - strong [ref=f5e116]: 출발점
+                      - text: 저소음·디자인·타건감 등 장점은 많았지만, 기존 키보드와 구분되는 선택 이유가 선명하지 않았습니다.
+                    - paragraph [ref=f5e117]:
+                      - strong [ref=f5e118]: 진단
+                      - text: 광고 CTR 4~5%로 클릭과 유입은 정상 범위였지만 구매 전환이 병목이었습니다. 20·30대 여성 직장인에게는 스펙의 나열보다 책상 위에 두고 싶은 미감과 일하는 시간의 분위기가 더 중요하다고 판단했습니다.
+                    - paragraph [ref=f5e119]:
+                      - strong [ref=f5e120]: 변화
+                      - text: 색감·소리·공간을 하나로 묶는 ‘뮤트톤 키보드’로 포지셔닝하고, 상세페이지와 콘텐츠의 메시지를 같은 방향으로 재설계했습니다.
+                  - link "웍시 사례 보기" [ref=f5e122] [cursor=pointer]:
+                    - /url: /worksy
+            - generic [ref=f5e125]:
+              - generic "사례 페이지" [ref=f5e126]:
+                - button "노크노크 사례 보기" [ref=f5e127]
+                - button "공원갈비 사례 보기" [ref=f5e128]
+                - button "웍시 사례 보기" [ref=f5e129]
+              - generic [ref=f5e130]:
+                - button "이전 사례" [disabled] [ref=f5e131]
+                - button "다음 사례" [ref=f5e134]
+        - generic [ref=f5e138]:
+          - paragraph [ref=f5e139]: 04. 60min diagnosis
+          - generic [ref=f5e140]:
+            - generic [ref=f5e141]:
+              - heading "정밀한 온라인 마케팅 진단으로, 막힌 문제 하나와 그 해결법을 찾습니다." [level=2] [ref=f5e142]: 정밀한 온라인 마케팅 진단으로,막힌 문제 하나와 그 해결법을 찾습니다.
+              - paragraph [ref=f5e143]: 60분 동안 선택과 매출을 막는 가장 큰 문제 하나를 진단하고, 그 문제를 해결할 3개월 실행안을 설계해 제안합니다.
+              - generic "예약 링크 준비 중" [ref=f5e145]:
+                - text: 마케팅 진단받기
+                - generic [ref=f5e146]: ↗
+            - list [ref=f5e147]:
+              - listitem [ref=f5e148]:
+                - generic [ref=f5e149]: "01"
+                - paragraph [ref=f5e150]: 되는시간에서 일정과 업체명(이름란)·전화번호를 남깁니다.
+              - listitem [ref=f5e151]:
+                - generic [ref=f5e152]: "02"
+                - paragraph [ref=f5e153]: 이퍼센트가 홈페이지·판매 페이지·SNS·후기를 먼저 점검합니다.
+              - listitem [ref=f5e154]:
+                - generic [ref=f5e155]: "03"
+                - paragraph [ref=f5e156]: 온라인 미팅에서 60분 동안 선택과 매출을 막는 핵심 문제 하나를 진단합니다.
+              - listitem [ref=f5e157]:
+                - generic [ref=f5e158]: "04"
+                - paragraph [ref=f5e159]: 진단 종료 후 24시간 안에 진단 노트와 3개월 제안서를 전달합니다.
+          - generic [ref=f5e160]:
+            - article [ref=f5e161]:
+              - heading "진단 노트" [level=3] [ref=f5e162]
+              - list [ref=f5e163]:
+                - listitem [ref=f5e164]:
+                  - generic [ref=f5e165]: —
+                  - text: 현재 마케팅에 대한 결론
+                - listitem [ref=f5e166]:
+                  - generic [ref=f5e167]: —
+                  - text: 선택과 매출을 막는 핵심 문제 1개
+                - listitem [ref=f5e168]:
+                  - generic [ref=f5e169]: —
+                  - text: 문제의 근거와 원인 가설
+            - article [ref=f5e170]:
+              - heading "3개월 제안서" [level=3] [ref=f5e171]
+              - list [ref=f5e172]:
+                - listitem [ref=f5e173]:
+                  - generic [ref=f5e174]: —
+                  - text: 3개월 목표와 검증 기준
+                - listitem [ref=f5e175]:
+                  - generic [ref=f5e176]: —
+                  - text: 월별 실행 방향과 우선순위
+                - listitem [ref=f5e177]:
+                  - generic [ref=f5e178]: —
+                  - text: 실제 실행 범위와 일정
+                - listitem [ref=f5e179]:
+                  - generic [ref=f5e180]: —
+                  - text: 협업 조건과 다음 단계
+        - generic [ref=f5e182]:
+          - paragraph [ref=f5e183]: 05. FAQ
+          - generic [ref=f5e184]:
+            - heading "진단 전에 확인할 것들" [level=2] [ref=f5e185]: 진단 전에확인할 것들
+            - generic [ref=f5e186]:
+              - article [ref=f5e187]:
+                - heading [level=3] [ref=f5e188]:
+                  - button "어떤 사업에 적합한가요?" [ref=f5e189]:
+                    - generic [ref=f5e191]: +
+              - article [ref=f5e192]:
+                - heading [level=3] [ref=f5e193]:
+                  - button "예약 전에 무엇을 준비해야 하나요?" [ref=f5e194]:
+                    - generic [ref=f5e196]: +
+              - article [ref=f5e197]:
+                - heading [level=3] [ref=f5e198]:
+                  - button "진단 비용이 있나요?" [ref=f5e199]:
+                    - generic [ref=f5e201]: +
+              - article [ref=f5e202]:
+                - heading [level=3] [ref=f5e203]:
+                  - button "진단 후에는 무엇을 받나요?" [ref=f5e204]:
+                    - generic [ref=f5e206]: +
+              - article [ref=f5e207]:
+                - heading [level=3] [ref=f5e208]:
+                  - button "제안서를 받으면 계약해야 하나요?" [ref=f5e209]:
+                    - generic [ref=f5e211]: +
+        - generic [ref=f5e213]:
+          - heading "잘 만들었다는 확신이 있다면, 이제 고객이 선택할 이유를 선명하게 만들 차례입니다." [level=2] [ref=f5e214]: 잘 만들었다는 확신이 있다면,이제 고객이 선택할 이유를 선명하게 만들 차례입니다.
+          - generic [ref=f5e215]:
+            - generic "예약 링크 준비 중" [ref=f5e216]:
+              - text: 마케팅 진단받기
+              - generic [ref=f5e217]: ↗
+            - paragraph [ref=f5e218]: 60분 진단 · 24시간 내 진단 노트와 제안서
+    - contentinfo [ref=f5e219]:
+      - generic [ref=f5e221]:
+        - list [ref=f5e222]:
+          - listitem [ref=f5e223]:
+            - img "이퍼센트" [ref=f5e224]
+            - text: 이퍼센트 마케팅
+          - listitem [ref=f5e225]: (주)비에스브랜더
+          - listitem [ref=f5e226]: "대표 : 김지환"
+          - listitem [ref=f5e227]: "사업자등록번호 : 402-87-03145"
+          - listitem [ref=f5e228]: 서울특별시 영등포구 영신로 166
+          - listitem [ref=f5e229]:
+            - link "bsbrander@gmail.com" [ref=f5e230] [cursor=pointer]:
+              - /url: mailto:bsbrander@gmail.com
+          - listitem [ref=f5e231]: Copyright © 2percent, All rights reserved.
+        - navigation [ref=f5e232]:
+          - paragraph [ref=f5e233]:
+            - text: 대표전화
+            - link "010-2840-1608" [ref=f5e234] [cursor=pointer]:
+              - /url: tel:010-2840-1608
+  - alert [ref=f5e235]

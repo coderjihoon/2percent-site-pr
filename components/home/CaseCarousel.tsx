@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import MediaFrame from "@/components/home/MediaFrame";
 import {
   useCallback,
   useEffect,
@@ -14,6 +15,13 @@ export type MarketingCase = {
   label: string;
   name: string;
   headline: string;
+  mediaLabel: string;
+  images: readonly {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+  }[];
   accent?: string;
   highlights?: readonly string[];
   paragraphs: { title?: string; body: string }[];
@@ -95,8 +103,20 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
         className="case-carousel-track flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-6 pb-3 md:gap-6 md:px-10 min-[1480px]:px-[max(2.5rem,calc((100vw-1400px)/2))]"
         aria-label="이퍼센트 운영 및 개선 사례"
       >
-        {cases.map((item) => (
-          <article
+        {cases.map((item) => {
+          const portraitImageCount = item.images.filter(
+            (image) =>
+              image.width !== undefined &&
+              image.height !== undefined &&
+              image.height > image.width,
+          ).length;
+          const imageLimit = portraitImageCount >= 2 ? 2 : 3;
+          const usesPortraitLayout = portraitImageCount >= 2;
+          const visibleImages =
+            item.images.length > 0 ? item.images.slice(0, imageLimit) : [undefined];
+
+          return (
+            <article
             key={item.id}
             data-case-id={item.id}
             className="flex min-h-[600px] w-[calc(100vw-3rem)] shrink-0 snap-start flex-col border border-border bg-surface p-7 sm:w-[78vw] md:min-h-[620px] md:w-[min(76vw,980px)] md:p-10 lg:p-12"
@@ -115,68 +135,95 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
               </span>
             </div>
 
-            <div className="flex flex-1 flex-col pt-8 md:pt-10">
-              <p className="max-w-[800px] whitespace-pre-line text-balance text-3xl font-medium leading-tight tracking-tight md:text-5xl">
-                {item.headline}
-              </p>
-              {item.accent ? (
-                <p className="mt-5 text-sm font-medium leading-7 text-accent md:text-base">
-                  {item.accent}
-                </p>
-              ) : null}
-
-              {item.highlights ? (
-                <div className="mt-7 border-y border-border py-5">
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
-                    핵심 성과
-                  </p>
-                  <ul className="mt-4 grid gap-2 text-sm leading-7 text-foreground-muted md:grid-cols-2 md:gap-x-8 md:text-base">
-                    {item.highlights.map((highlight) => (
-                      <li key={highlight} className="flex gap-2">
-                        <span className="text-accent" aria-hidden="true">
-                          —
-                        </span>
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
-
-              <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-x-10">
-                {item.paragraphs.map((paragraph, index) => (
-                  <p
-                    key={`${item.id}-${paragraph.title ?? index}`}
-                    className="text-sm leading-7 text-foreground-muted md:text-base md:leading-8"
-                  >
-                    {paragraph.title ? (
-                      <strong className="mr-2 font-medium text-foreground">
-                        {paragraph.title}
-                      </strong>
-                    ) : null}
-                    {paragraph.body}
-                  </p>
+            <div className="mt-8 grid flex-1 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.72fr)] lg:gap-10">
+              <div
+                className={`grid self-start gap-3 lg:order-2 ${
+                  usesPortraitLayout
+                    ? "grid-cols-1 items-start"
+                    : `h-[360px] grid-cols-1 sm:h-[420px] lg:h-[480px] ${
+                        visibleImages.length >= 3
+                          ? "grid-rows-3"
+                          : visibleImages.length === 2
+                            ? "grid-rows-2"
+                            : "grid-rows-1"
+                      }`
+                }`}
+              >
+                {visibleImages.map((image, index) => (
+                  <MediaFrame
+                    key={image?.src ?? "placeholder"}
+                    label={`${item.mediaLabel} / ${String(index + 1).padStart(2, "0")}`}
+                    image={image}
+                    fillImage={!usesPortraitLayout}
+                    sizes="(max-width: 1023px) 50vw, 240px"
+                    className={`min-w-0 ${usesPortraitLayout ? "self-start" : ""}`}
+                  />
                 ))}
               </div>
+              <div className="flex min-w-0 flex-col lg:order-1">
+                <p className="max-w-[800px] whitespace-pre-line text-balance text-3xl font-medium leading-tight tracking-tight md:text-5xl">
+                  {item.headline}
+                </p>
+                {item.accent ? (
+                  <p className="mt-5 text-sm font-medium leading-7 text-accent md:text-base">
+                    {item.accent}
+                  </p>
+                ) : null}
 
-              <div className="mt-auto pt-10">
-                {item.href ? (
-                  <Link
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center gap-4 text-sm font-medium transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                  >
-                    {item.linkLabel}
-                    <ArrowIcon direction="right" />
-                  </Link>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center text-sm text-foreground-subtle">
-                    사례 페이지 준비 중
-                  </span>
-                )}
+                {item.highlights ? (
+                  <div className="mt-7 border-y border-border py-5">
+                    <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
+                      핵심 성과
+                    </p>
+                    <ul className="mt-4 grid gap-2 text-sm leading-7 text-foreground-muted md:gap-x-8 md:text-base">
+                      {item.highlights.map((highlight) => (
+                        <li key={highlight} className="flex gap-2">
+                          <span className="text-accent" aria-hidden="true">
+                            —
+                          </span>
+                          {highlight}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <div className="mt-8 grid gap-6 md:gap-x-10">
+                  {item.paragraphs.map((paragraph, index) => (
+                    <p
+                      key={`${item.id}-${paragraph.title ?? index}`}
+                      className="text-sm leading-7 text-foreground-muted md:text-base md:leading-8"
+                    >
+                      {paragraph.title ? (
+                        <strong className="mr-2 font-medium text-foreground">
+                          {paragraph.title}
+                        </strong>
+                      ) : null}
+                      {paragraph.body}
+                    </p>
+                  ))}
+                </div>
+
+                <div className="mt-auto pt-8">
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-11 items-center gap-4 text-sm font-medium transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    >
+                      {item.linkLabel}
+                      <ArrowIcon direction="right" />
+                    </Link>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center text-sm text-foreground-subtle">
+                      사례 페이지 준비 중
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       <div className="mx-auto mt-6 flex max-w-[1400px] items-center justify-between gap-6 px-6 md:px-10">

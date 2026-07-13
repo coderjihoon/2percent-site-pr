@@ -3,7 +3,9 @@ import Image from "next/image";
 import CaseCarousel, {
   type MarketingCase,
 } from "@/components/home/CaseCarousel";
+import DecisionFunnelChart from "@/components/home/DecisionFunnelChart";
 import FaqList from "@/components/home/FaqList";
+import MediaFrame from "@/components/home/MediaFrame";
 import ProblemScrollStory from "@/components/home/ProblemScrollStory";
 import { getAllPortfolios } from "@/lib/portfolios";
 import type { Portfolio } from "@/types/portfolio";
@@ -46,19 +48,11 @@ const diagnosisSteps = [
 const diagnosisOutputs = [
   {
     title: "진단 노트",
+    mediaLabel: "Diagnosis note / cover",
     items: [
       "현재 마케팅에 대한 결론",
       "선택과 매출을 막는 핵심 문제 1개",
       "문제의 근거와 원인 가설",
-    ],
-  },
-  {
-    title: "3개월 제안서",
-    items: [
-      "3개월 목표와 검증 기준",
-      "월별 실행 방향과 우선순위",
-      "실제 실행 범위와 일정",
-      "협업 조건과 다음 단계",
     ],
   },
 ] as const;
@@ -104,6 +98,23 @@ function findPortfolio(
   });
 }
 
+function getCaseImages(portfolio: Portfolio | undefined, fallbackAlt: string) {
+  if (!portfolio) return [];
+
+  return [portfolio.coverImage, ...portfolio.gallery, portfolio.thumbnail]
+    .filter(
+      (image, index, images) =>
+        images.findIndex((candidate) => candidate.src === image.src) === index,
+    )
+    .slice(0, 3)
+    .map((image) => ({
+      src: image.src,
+      alt: image.alt ?? fallbackAlt,
+      width: image.width,
+      height: image.height,
+    }));
+}
+
 function BookingLink({
   placement,
   className = "",
@@ -120,7 +131,7 @@ function BookingLink({
         aria-disabled="true"
         title="예약 링크 준비 중"
       >
-        무료 마케팅 진단받기(30분)
+        마케팅 진단받기(30분)
         <span aria-hidden="true">↗</span>
       </span>
     );
@@ -136,7 +147,7 @@ function BookingLink({
       href={url.toString()}
       className={`${classes} bg-accent text-foreground hover:bg-accent-hover`}
     >
-      무료 마케팅 진단받기(30분)
+      마케팅 진단받기(30분)
       <span aria-hidden="true">↗</span>
     </a>
   );
@@ -162,7 +173,9 @@ export default async function Home() {
       index: "01 / 03",
       label: "직접 운영 사례",
       name: "노크노크",
-      headline: "2년 직접 운영 · 누적 매출 5억+",
+      mediaLabel: "Knockknock / project image",
+      images: getCaseImages(knockknock, "노크노크 프로젝트 이미지"),
+      headline: "2년 직접 운영,\n누적 매출 5억",
       accent: "참여 멤버 1,000명+ · 한 기수 200명+ · 추천지수 96%",
       paragraphs: [
         {
@@ -177,7 +190,9 @@ export default async function Home() {
       index: "02 / 03",
       label: "검증된 성과 사례",
       name: "공원갈비",
-      headline: "방문당 광고비 90원,\n한 달 만에 전화 문의 125% 증가.",
+      mediaLabel: "Gongwon galbi / project image",
+      images: getCaseImages(gongwon, "공원갈비 프로젝트 이미지"),
+      headline: "방문당 광고비 90원, 한 달 만에 전화 문의\n125% 증가.",
       highlights: [
         "네이버 플레이스 방문당 광고비 90원 (업계 평균 500~800원)",
         "플레이스 유입 29% 증가",
@@ -210,7 +225,9 @@ export default async function Home() {
       index: "03 / 03",
       label: "개선 사례 · 현재 실행·검증 중",
       name: "웍시",
-      headline: "저소음 키보드를 ‘뮤트톤 키보드’로\n재정의했습니다.",
+      mediaLabel: "Worksy / project image",
+      images: getCaseImages(worksy, "웍시 프로젝트 이미지"),
+      headline: "저소음 키보드를\n‘뮤트톤 키보드’로\n재정의했습니다.",
       paragraphs: [
         {
           title: "출발점",
@@ -281,8 +298,18 @@ export default async function Home() {
                 잘 만든 이유가 고객의 선택 이유가 되도록 잘 팔리는 마케팅을
                 다시 설계합니다.
               </p>
+              <div className="mt-12">
+                <div className="aspect-[16/10] overflow-hidden border border-border">
+                  <DecisionFunnelChart />
+                </div>
+                <div className="mt-4 flex gap-5 text-xs font-medium uppercase tracking-[0.16em] text-foreground-subtle">
+                  <span className="text-accent">01 Diagnose</span>
+                  <span>02 Design</span>
+                  <span>03 Verify</span>
+                </div>
+              </div>
             </div>
-            <div className="divide-y divide-border border-y border-border">
+            <div className="divide-y divide-border border-y border-border lg:self-end">
               {methods.map((method) => (
                 <article
                   key={method.number}
@@ -329,7 +356,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-surface">
+      <section id="diagnosis" className="border-b border-border bg-surface">
         <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
           <SectionLabel>04. 60min diagnosis</SectionLabel>
           <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(420px,1fr)] lg:gap-24">
@@ -361,23 +388,31 @@ export default async function Home() {
             </ol>
           </div>
 
-          <div className="mt-20 grid border-y border-border md:grid-cols-2 md:divide-x md:divide-border">
+          <div className="mt-20 border-y border-border">
             {diagnosisOutputs.map((output) => (
               <article
                 key={output.title}
-                className="py-9 first:border-b first:border-border md:px-10 md:first:border-b-0 md:first:pl-0 md:last:pr-0"
+                className="grid gap-10 py-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:items-center md:gap-16"
               >
-                <h3 className="text-2xl font-medium">{output.title}</h3>
-                <ul className="mt-6 space-y-3 text-sm leading-7 text-foreground-muted md:text-base">
-                  {output.items.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="text-accent" aria-hidden="true">
-                        —
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <MediaFrame
+                  label={output.mediaLabel}
+                  className="aspect-[4/3]"
+                />
+                <div>
+                  <h3 className="text-2xl font-medium md:text-3xl">
+                    {output.title}
+                  </h3>
+                  <ul className="mt-6 space-y-3 text-sm leading-7 text-foreground-muted md:mt-8 md:text-base">
+                    {output.items.map((item) => (
+                      <li key={item} className="flex gap-3">
+                        <span className="text-accent" aria-hidden="true">
+                          —
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>
@@ -398,17 +433,32 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto flex min-h-[70svh] max-w-[1400px] items-center px-6 py-24 md:px-10 md:py-32">
-        <div className="w-full border-y border-border py-12 md:py-16">
-          <h2 className="max-w-[1150px] text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
-            잘 만들었다는 확신이 있다면,
-            <br />
-            이제 고객이 선택할 이유를
-            <br />
-            선명하게 만들 차례입니다.
-          </h2>
-          <div className="mt-12 grid gap-4 md:grid-cols-[1fr_320px] md:items-center">
-            <BookingLink placement="final" className="w-fit md:col-start-2" />
+      <section className="relative overflow-hidden">
+        <Image
+          src="/work-hero.png"
+          alt=""
+          fill
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div
+          className="absolute inset-0 bg-black/75"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto flex min-h-[70svh] max-w-[1400px] items-center px-6 py-12 md:px-10 md:py-16">
+          <div className="w-full border-y border-foreground/35 py-6 md:py-8">
+            <div className="relative max-w-[1150px]">
+              <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+                잘 만들었다는 확신이 있다면,
+                <br />
+                이제 고객이 선택할 이유를
+                <br />
+                선명하게 만들 차례입니다.
+              </h2>
+              <div className="mt-12 flex justify-end md:absolute md:right-0 md:top-1/2 md:mt-0 md:-translate-y-1/2">
+                <BookingLink placement="final" className="w-fit" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
