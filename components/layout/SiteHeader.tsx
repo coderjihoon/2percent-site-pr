@@ -141,7 +141,7 @@ export default function SiteHeader() {
                 className="flex flex-col gap-8 text-lg"
                 onNavigate={() => setMenuOpen(false)}
               />
-              <DiagnosisLink className="mt-8 w-full" />
+              <DiagnosisLink className="mt-8" />
             </div>
           </div>
         </div>

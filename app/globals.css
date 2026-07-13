@@ -205,6 +205,15 @@ html {
   }
 }
 
+@keyframes hero-background-image-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
 @keyframes hero-fade-up {
   from {
     opacity: 0;
@@ -228,6 +237,26 @@ html {
 
 .hero-ken-burns {
   animation: hero-ken-burns 22s ease-in-out infinite alternate;
+}
+
+.hero-background-image {
+  transition: opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.hero-background-image-idle {
+  opacity: 0;
+  transform: scale(1);
+}
+
+.hero-background-image-active {
+  opacity: 1;
+  animation: hero-background-image-zoom 3500ms linear forwards;
+}
+
+.hero-background-image-leaving {
+  opacity: 0;
+  transform: scale(1.04);
 }
 
 .hero-fade-up {
@@ -273,6 +302,15 @@ html {
 
   .hero-ken-burns {
     animation: none;
+  }
+
+  .hero-background-image {
+    transition: none;
+  }
+
+  .hero-background-image-active {
+    animation: none;
+    transform: scale(1.04);
   }
 
   .hero-fade-up,

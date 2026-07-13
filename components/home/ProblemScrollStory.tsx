@@ -91,7 +91,7 @@ export default function ProblemScrollStory() {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
-        <div className="mt-10 border-y border-border">
+        <div className="border-y border-border">
           <p className="pt-8 text-xs font-medium uppercase tracking-[0.18em] text-accent md:pt-10">
             01. The problem
           </p>

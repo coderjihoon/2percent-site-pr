@@ -5,7 +5,7 @@ import CaseCarousel, {
 } from "@/components/home/CaseCarousel";
 import DecisionFunnelChart from "@/components/home/DecisionFunnelChart";
 import FaqList from "@/components/home/FaqList";
-import MediaFrame from "@/components/home/MediaFrame";
+import HeroBackground from "@/components/home/HeroBackground";
 import ProblemScrollStory from "@/components/home/ProblemScrollStory";
 import { getAllPortfolios } from "@/lib/portfolios";
 import type { Portfolio } from "@/types/portfolio";
@@ -43,18 +43,6 @@ const diagnosisSteps = [
   "이퍼센트가 홈페이지·판매 페이지·SNS·후기를 먼저 점검합니다.",
   "온라인 미팅에서 60분 동안 선택과 매출을 막는 핵심 문제 하나를 진단합니다.",
   "진단 종료 후 24시간 안에 진단 노트와 3개월 제안서를 전달합니다.",
-] as const;
-
-const diagnosisOutputs = [
-  {
-    title: "진단 노트",
-    mediaLabel: "Diagnosis note / cover",
-    items: [
-      "현재 마케팅에 대한 결론",
-      "선택과 매출을 막는 핵심 문제 1개",
-      "문제의 근거와 원인 가설",
-    ],
-  },
 ] as const;
 
 const faqs = [
@@ -250,18 +238,7 @@ export default async function Home() {
   return (
     <article>
       <section className="relative min-h-[calc(100svh-4rem)] overflow-hidden md:min-h-[calc(100svh-5rem)]">
-        <Image
-          src="/home-hero-consultation.png"
-          alt="마케팅 진단을 진행하는 이퍼센트"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.52)_0%,rgba(0,0,0,0.7)_52%,rgba(0,0,0,0.9)_100%)]"
-          aria-hidden="true"
-        />
+        <HeroBackground />
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1400px] flex-col items-start justify-center px-6 py-20 text-left md:min-h-[calc(100svh-5rem)] md:px-10">
           <p className="hero-fade-up border border-foreground/30 bg-background/35 px-4 py-2 text-xs font-medium text-foreground/85 backdrop-blur-sm md:text-sm">
             잘 만드는 일과, 잘 파는 일은 다릅니다.
@@ -370,7 +347,7 @@ export default async function Home() {
                 그 문제를 해결할 3개월 실행안을 설계해 제안합니다.
               </p>
               <div className="mt-9 max-w-[320px]">
-                <BookingLink placement="diagnosis" className="w-full" />
+                <BookingLink placement="diagnosis" className="w-fit" />
               </div>
             </div>
             <ol className="divide-y divide-border border-y border-border">
@@ -386,35 +363,6 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-          </div>
-
-          <div className="mt-20 border-y border-border">
-            {diagnosisOutputs.map((output) => (
-              <article
-                key={output.title}
-                className="grid gap-10 py-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:items-center md:gap-16"
-              >
-                <MediaFrame
-                  label={output.mediaLabel}
-                  className="aspect-[4/3]"
-                />
-                <div>
-                  <h3 className="text-2xl font-medium md:text-3xl">
-                    {output.title}
-                  </h3>
-                  <ul className="mt-6 space-y-3 text-sm leading-7 text-foreground-muted md:mt-8 md:text-base">
-                    {output.items.map((item) => (
-                      <li key={item} className="flex gap-3">
-                        <span className="text-accent" aria-hidden="true">
-                          —
-                        </span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>
