@@ -52,6 +52,7 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeHeight, setActiveHeight] = useState<number>();
 
   const goTo = useCallback(
     (index: number) => {
@@ -74,6 +75,10 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
     const track = trackRef.current;
     if (!track) return;
 
+    const markers = Array.from(
+      track.querySelectorAll<HTMLElement>("[data-case-marker]"),
+    );
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -82,7 +87,7 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
 
         if (!visible) return;
         const index = cases.findIndex(
-          (item) => item.id === visible.target.getAttribute("data-case-id"),
+          (item) => item.id === visible.target.getAttribute("data-case-marker"),
         );
         if (index >= 0) {
           activeIndexRef.current = index;
@@ -92,15 +97,34 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
       { root: track, threshold: [0.55, 0.75] },
     );
 
-    Array.from(track.children).forEach((child) => observer.observe(child));
+    markers.forEach((marker) => observer.observe(marker));
     return () => observer.disconnect();
   }, [cases]);
+
+  useEffect(() => {
+    const activeCase = trackRef.current?.children.item(activeIndex) as
+      | HTMLElement
+      | null;
+    if (!activeCase) return;
+
+    const updateHeight = () => setActiveHeight(activeCase.offsetHeight);
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(activeCase);
+    return () => observer.disconnect();
+  }, [activeIndex]);
 
   return (
     <div>
       <div
         ref={trackRef}
-        className="case-carousel-track flex snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-6 pb-3 md:gap-6 md:px-10 min-[1480px]:px-[max(2.5rem,calc((100vw-1400px)/2))]"
+        className="case-carousel-track flex items-start snap-x snap-proximity gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-6 pb-3 md:gap-6 md:px-10 min-[1480px]:px-[max(2.5rem,calc((100vw-1400px)/2))]"
+        style={
+          activeHeight
+            ? { height: `calc(${activeHeight}px + 0.75rem)` }
+            : undefined
+        }
         aria-label="이퍼센트 운영 및 개선 사례"
       >
         {cases.map((item) => {
@@ -121,7 +145,10 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
             data-case-id={item.id}
             className="flex min-h-[600px] w-[calc(100vw-3rem)] shrink-0 snap-start flex-col border border-border bg-surface p-7 sm:w-[78vw] md:min-h-[620px] md:w-[min(76vw,980px)] md:p-10 lg:p-12"
           >
-            <div className="flex items-start justify-between gap-6 border-b border-border pb-6">
+            <div
+              data-case-marker={item.id}
+              className="flex items-start justify-between gap-6 border-b border-border pb-6"
+            >
               <div>
                 <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent">
                   {item.label}
@@ -135,7 +162,7 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
               </span>
             </div>
 
-            <div className="mt-8 grid flex-1 gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.72fr)] lg:gap-10">
+            <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.72fr)] lg:gap-10">
               <div
                 className={`grid self-start gap-3 lg:order-2 ${
                   usesPortraitLayout
@@ -204,7 +231,9 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
                   ))}
                 </div>
 
-                <div className="mt-auto pt-8">
+                <div
+                  className={item.id === "knockknock" ? "pt-8" : "mt-auto pt-8"}
+                >
                   {item.href ? (
                     <Link
                       href={item.href}

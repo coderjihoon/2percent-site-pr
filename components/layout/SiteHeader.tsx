@@ -21,7 +21,7 @@ function DiagnosisLink({
       title="예약 링크 준비 중"
       className={`inline-flex min-h-12 cursor-not-allowed items-center justify-between gap-4 border border-accent bg-accent/60 px-5 text-sm font-medium text-foreground/75 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className ?? ""}`}
     >
-      마케팅 진단받기(30분)<span aria-hidden="true">↗</span>
+      마케팅 진단받기<span aria-hidden="true">↗</span>
     </span>
   );
 }
