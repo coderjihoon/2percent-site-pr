@@ -59,11 +59,12 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
       const track = trackRef.current;
       const target = track?.children.item(nextIndex) as HTMLElement | null;
 
-      target?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "start",
-      });
+      if (track && target) {
+        track.scrollTo({
+          left: target.offsetLeft - track.offsetLeft,
+          behavior: "smooth",
+        });
+      }
       setActiveIndex(nextIndex);
     },
     [cases.length],
