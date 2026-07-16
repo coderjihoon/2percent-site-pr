@@ -50,14 +50,14 @@ export default function ImageLightbox({
         Close
       </button>
       <div
-        className="relative max-h-[90vh] w-full max-w-6xl"
+        className="relative max-h-[134.3284vh] w-full max-w-6xl"
         onClick={(event) => event.stopPropagation()}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
           alt={alt}
-          className="mx-auto h-auto max-h-[90vh] w-full object-contain"
+          className="mx-auto h-auto max-h-[134.3284vh] w-full object-contain"
         />
       </div>
     </div>

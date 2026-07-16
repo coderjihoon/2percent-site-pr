@@ -103,14 +103,14 @@ export default function ProblemScrollStory() {
               }}
               data-step={index}
               data-active={activeIndex === index}
-              className="problem-story-step-shell flex min-h-[26svh] items-center py-7 md:py-10"
+              className="problem-story-step-shell flex min-h-[38.806svh] items-center py-7 md:py-10"
             >
               <div className="problem-story-step grid w-full items-start gap-6 md:grid-cols-[5rem_minmax(0,1fr)] md:gap-10">
                 <span className="text-xs font-medium text-accent">
                   {step.number}
                 </span>
                 {step.type === "heading" ? (
-                  <h2 className="-mt-[0.25em] flex max-w-3xl flex-col gap-4 text-[clamp(1.25rem,2.1vw,2rem)] font-medium leading-[1.55] tracking-tight md:gap-5">
+                  <h2 className="-mt-[0.25em] flex max-w-3xl flex-col gap-4 text-[clamp(1.25rem,3.1343vw,2rem)] font-medium leading-[1.55] tracking-tight md:gap-5">
                     {step.lines.map((line) => (
                       <span key={line} className="block">
                         {line}
@@ -119,7 +119,7 @@ export default function ProblemScrollStory() {
                   </h2>
                 ) : (
                   <p
-                    className={`-mt-[0.25em] flex max-w-3xl flex-col gap-4 text-[clamp(1.25rem,2.1vw,2rem)] leading-[1.55] tracking-tight text-foreground md:gap-5 ${
+                    className={`-mt-[0.25em] flex max-w-3xl flex-col gap-4 text-[clamp(1.25rem,3.1343vw,2rem)] leading-[1.55] tracking-tight text-foreground md:gap-5 ${
                       step.emphasis ? "font-medium" : ""
                     }`}
                   >

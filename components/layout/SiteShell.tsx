@@ -18,13 +18,13 @@ export default function SiteShell({ children }: SiteShellProps) {
   }
 
   return (
-    <>
+    <div className="public-site">
       <OnboardingSplash />
       <SiteHeader />
-      <div className="flex min-h-[calc(100vh-4rem)] flex-col md:min-h-[calc(100vh-5rem)]">
+      <div className="flex min-h-[calc(149.2537vh-4rem)] flex-col md:min-h-[calc(149.2537vh-5rem)]">
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </div>
-    </>
+    </div>
   );
 }

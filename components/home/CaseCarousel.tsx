@@ -50,7 +50,6 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
 
 export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeHeight, setActiveHeight] = useState<number>();
 
@@ -65,7 +64,6 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
         block: "nearest",
         inline: "start",
       });
-      activeIndexRef.current = nextIndex;
       setActiveIndex(nextIndex);
     },
     [cases.length],
@@ -75,31 +73,39 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
     const track = trackRef.current;
     if (!track) return;
 
-    const markers = Array.from(
-      track.querySelectorAll<HTMLElement>("[data-case-marker]"),
-    );
+    let frameId: number | null = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    const updateActiveIndex = () => {
+      frameId = null;
+      const cards = Array.from(track.children) as HTMLElement[];
+      if (cards.length === 0) return;
 
-        if (!visible) return;
-        const index = cases.findIndex(
-          (item) => item.id === visible.target.getAttribute("data-case-marker"),
+      const index = cards.reduce((closestIndex, card, cardIndex) => {
+        const closestDistance = Math.abs(
+          cards[closestIndex].offsetLeft - track.scrollLeft,
         );
-        if (index >= 0) {
-          activeIndexRef.current = index;
-          setActiveIndex(index);
-        }
-      },
-      { root: track, threshold: [0.55, 0.75] },
-    );
+        const cardDistance = Math.abs(card.offsetLeft - track.scrollLeft);
+        return cardDistance < closestDistance ? cardIndex : closestIndex;
+      }, 0);
 
-    markers.forEach((marker) => observer.observe(marker));
-    return () => observer.disconnect();
-  }, [cases]);
+      setActiveIndex((currentIndex) =>
+        currentIndex === index ? currentIndex : index,
+      );
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(updateActiveIndex);
+    };
+
+    track.addEventListener("scroll", scheduleUpdate, { passive: true });
+    updateActiveIndex();
+
+    return () => {
+      track.removeEventListener("scroll", scheduleUpdate);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
+  }, [cases.length]);
 
   useEffect(() => {
     const activeCase = trackRef.current?.children.item(activeIndex) as
@@ -119,7 +125,7 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
     <div>
       <div
         ref={trackRef}
-        className="case-carousel-track flex items-start snap-x snap-proximity gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-6 pb-3 md:gap-6 md:px-10 min-[1480px]:px-[max(2.5rem,calc((100vw-1400px)/2))]"
+        className="case-carousel-track flex items-start snap-x snap-proximity gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-6 pb-3 md:gap-6 md:px-10 min-[992px]:px-[max(2.5rem,calc((149.2537vw-1400px)/2))]"
         style={
           activeHeight
             ? { height: `calc(${activeHeight}px + 0.75rem)` }
@@ -143,7 +149,7 @@ export default function CaseCarousel({ cases }: { cases: MarketingCase[] }) {
             <article
             key={item.id}
             data-case-id={item.id}
-            className="flex min-h-[600px] w-[calc(100vw-3rem)] shrink-0 snap-start flex-col border border-border bg-surface p-7 sm:w-[78vw] md:min-h-[620px] md:w-[min(76vw,980px)] md:p-10 lg:p-12"
+            className="flex min-h-[600px] w-[calc(149.2537vw-3rem)] shrink-0 snap-start flex-col border border-border bg-surface p-7 sm:w-[116.4179vw] md:min-h-[620px] md:w-[min(113.4328vw,980px)] md:p-10 lg:p-12"
           >
             <div
               data-case-marker={item.id}

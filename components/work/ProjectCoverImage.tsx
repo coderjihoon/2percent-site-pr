@@ -27,12 +27,16 @@ export default function ProjectCoverImage({
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    const rect = linkRef.current?.getBoundingClientRect();
-    if (!rect) return;
+    const link = linkRef.current;
+    if (!link) return;
+
+    const rect = link.getBoundingClientRect();
+    const scaleX = rect.width / link.offsetWidth;
+    const scaleY = rect.height / link.offsetHeight;
 
     setCursor({
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
+      x: (event.clientX - rect.left) / scaleX,
+      y: (event.clientY - rect.top) / scaleY,
     });
   };
 

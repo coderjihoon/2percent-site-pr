@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --public-site-scale: 0.67;
   --background: #000000;
   --foreground: #ffffff;
   --foreground-muted: #a3a3a3;
@@ -24,6 +25,11 @@
   --color-surface-elevated: var(--surface-elevated);
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, sans-serif;
+  --breakpoint-sm: 26.8rem;
+  --breakpoint-md: 32.16rem;
+  --breakpoint-lg: 42.88rem;
+  --breakpoint-xl: 53.6rem;
+  --breakpoint-2xl: 64.32rem;
 }
 
 body {
@@ -33,6 +39,16 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+.public-site {
+  zoom: var(--public-site-scale);
+}
+
+@supports not (zoom: 1) {
+  .public-site {
+    zoom: 1;
+  }
 }
 
 ::selection {
@@ -60,10 +76,10 @@ html {
 .post-content {
   display: grid;
   grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr);
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(2rem, 7.4627vw, 5rem);
   max-width: 1400px;
   margin: 0 auto;
-  padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(3rem, 11.9403vw, 6rem) clamp(1.5rem, 5.9701vw, 2.5rem);
 }
 
 .content-wrap {
@@ -73,7 +89,7 @@ html {
 }
 
 .post-title h2 {
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.25rem, 3.7313vw, 1.75rem);
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.02em;
@@ -331,7 +347,7 @@ html {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 514.56px) {
   .post-content {
     grid-template-columns: 1fr;
     gap: 3rem;

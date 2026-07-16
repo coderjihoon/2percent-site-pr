@@ -237,13 +237,13 @@ export default async function Home() {
 
   return (
     <article>
-      <section className="relative min-h-[calc(100svh-4rem)] overflow-hidden md:min-h-[calc(100svh-5rem)]">
+      <section className="relative min-h-[calc(149.2537svh-4rem)] overflow-hidden md:min-h-[calc(149.2537svh-5rem)]">
         <HeroBackground />
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1400px] flex-col items-start justify-center px-6 py-20 text-left md:min-h-[calc(100svh-5rem)] md:px-10">
+        <div className="relative z-10 mx-auto flex min-h-[calc(149.2537svh-4rem)] max-w-[1400px] flex-col items-start justify-center px-6 py-20 text-left md:min-h-[calc(149.2537svh-5rem)] md:px-10">
           <p className="hero-fade-up border border-foreground/30 bg-background/35 px-4 py-2 text-xs font-medium text-foreground/85 backdrop-blur-sm md:text-sm">
             잘 만드는 일과, 잘 파는 일은 다릅니다.
           </p>
-          <h1 className="hero-fade-up hero-fade-up-delay-1 mt-7 max-w-[1100px] text-balance text-[clamp(2.5rem,4.5vw,5rem)] font-medium leading-[1.02] tracking-tight">
+          <h1 className="hero-fade-up hero-fade-up-delay-1 mt-7 max-w-[1100px] text-balance text-[clamp(2.5rem,6.7164vw,5rem)] font-medium leading-[1.02] tracking-tight">
             잘 만든 이유를,
             <br />
             고객이 선택할 이유로
@@ -266,7 +266,7 @@ export default async function Home() {
           <SectionLabel>02. How we work</SectionLabel>
           <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-24">
             <div>
-              <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+              <h2 className="text-balance text-[clamp(2rem,5.0746vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
                 실행을 늘리기 전에,
                 <br />
                 선택이 멈춘 지점부터 찾습니다.
@@ -314,7 +314,7 @@ export default async function Home() {
         <div className="mx-auto max-w-[1400px] px-6 md:px-10">
           <SectionLabel>03. Experience & cases</SectionLabel>
           <div className="mt-10 grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.72fr)] lg:gap-x-24 lg:gap-y-8">
-            <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+            <h2 className="text-balance text-[clamp(2rem,5.0746vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
               직접 팔아본 경험에서,
               <br />
               선택이 매출이 되는 과정을
@@ -338,7 +338,7 @@ export default async function Home() {
           <SectionLabel>04. 60min diagnosis</SectionLabel>
           <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(420px,1fr)] lg:gap-24">
             <div>
-              <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+              <h2 className="text-balance text-[clamp(2rem,5.0746vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
                 정밀한 온라인 마케팅 진단으로, 막힌 문제 하나와 그 해결법을
                 찾습니다.
               </h2>
@@ -371,7 +371,7 @@ export default async function Home() {
         <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
           <SectionLabel>05. FAQ</SectionLabel>
           <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(220px,0.42fr)_minmax(0,1fr)] lg:gap-24">
-            <h2 className="text-[clamp(2rem,3vw,3.25rem)] font-medium leading-[1.08] tracking-tight">
+            <h2 className="text-[clamp(2rem,4.4776vw,3.25rem)] font-medium leading-[1.08] tracking-tight">
               진단 전에
               <br />
               확인할 것들
@@ -393,10 +393,10 @@ export default async function Home() {
           className="absolute inset-0 bg-black/75"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto flex min-h-[70svh] max-w-[1400px] items-center px-6 py-12 md:px-10 md:py-16">
+        <div className="relative z-10 mx-auto flex min-h-[104.4776svh] max-w-[1400px] items-center px-6 py-12 md:px-10 md:py-16">
           <div className="w-full border-y border-foreground/35 py-6 md:py-8">
             <div className="relative max-w-[1150px]">
-              <h2 className="text-balance text-[clamp(2rem,3.4vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
+              <h2 className="text-balance text-[clamp(2rem,5.0746vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
                 잘 만들었다는 확신이 있다면,
                 <br />
                 이제 고객이 선택할 이유를

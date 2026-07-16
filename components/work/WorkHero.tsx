@@ -45,7 +45,7 @@ export default function WorkHero({
   }, [backgroundImages.length]);
 
   return (
-    <section className="relative min-h-screen overflow-hidden">
+    <section className="relative min-h-[149.2537vh] overflow-hidden">
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         {backgroundImages.map((src, index) => (
           <Image
@@ -67,7 +67,7 @@ export default function WorkHero({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1400px] flex-col justify-end px-6 pb-28 md:px-10 md:pb-36 lg:pb-40">
+      <div className="relative z-10 mx-auto flex min-h-[149.2537vh] w-full max-w-[1400px] flex-col justify-end px-6 pb-28 md:px-10 md:pb-36 lg:pb-40">
         <h1 className="hero-fade-up mb-6 block w-full text-balance text-4xl font-medium tracking-tight md:text-5xl lg:text-6xl xl:text-7xl">
           {title}
         </h1>
