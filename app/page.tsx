@@ -8,6 +8,7 @@ import FaqList from "@/components/home/FaqList";
 import HeroBackground from "@/components/home/HeroBackground";
 import ProblemScrollStory from "@/components/home/ProblemScrollStory";
 import { getAllPortfolios } from "@/lib/portfolios";
+import { getBookingUrl } from "@/lib/site";
 import type { Portfolio } from "@/types/portfolio";
 
 export const revalidate = 60;
@@ -17,8 +18,6 @@ export const metadata: Metadata = {
   description:
     "이퍼센트는 잘 만든 제품·공간·서비스가 발견되고, 이해되고, 선택되기까지의 마케팅을 진단하고 실행합니다.",
 };
-
-const BOOKING_URL = "";
 
 const methods = [
   {
@@ -112,27 +111,9 @@ function BookingLink({
 }) {
   const classes = `inline-flex min-h-12 items-center justify-between gap-4 border border-accent px-5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className}`;
 
-  if (!BOOKING_URL) {
-    return (
-      <span
-        className={`${classes} cursor-not-allowed bg-accent/60 text-foreground/75`}
-        aria-disabled="true"
-        title="예약 링크 준비 중"
-      >
-        마케팅 진단받기(30분)
-        <span aria-hidden="true">↗</span>
-      </span>
-    );
-  }
-
-  const url = new URL(BOOKING_URL);
-  url.searchParams.set("utm_source", "2percent_home");
-  url.searchParams.set("utm_medium", "website");
-  url.searchParams.set("utm_content", placement);
-
   return (
     <a
-      href={url.toString()}
+      href={getBookingUrl(placement)}
       className={`${classes} bg-accent text-foreground hover:bg-accent-hover`}
     >
       마케팅 진단받기(30분)

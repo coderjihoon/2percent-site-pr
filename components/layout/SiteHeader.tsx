@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { getBookingUrl } from "@/lib/site";
 
 const navItems = [
   { label: "Works", href: "/work" },
@@ -11,18 +12,19 @@ const navItems = [
 ] as const;
 
 function DiagnosisLink({
+  placement,
   className,
 }: {
+  placement: "header" | "mobile_menu";
   className?: string;
 }) {
   return (
-    <span
-      aria-disabled="true"
-      title="예약 링크 준비 중"
-      className={`inline-flex min-h-12 cursor-not-allowed items-center justify-between gap-4 border border-accent bg-accent/60 px-5 text-sm font-medium text-foreground/75 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className ?? ""}`}
+    <a
+      href={getBookingUrl(placement)}
+      className={`inline-flex min-h-12 items-center justify-between gap-4 border border-accent bg-accent px-5 text-sm font-medium text-foreground transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className ?? ""}`}
     >
       마케팅 진단받기<span aria-hidden="true">↗</span>
-    </span>
+    </a>
   );
 }
 
@@ -95,7 +97,10 @@ export default function SiteHeader() {
 
           <div className="ml-auto flex items-center">
             <NavLinks className="hidden items-center gap-8 text-sm md:flex" />
-            <DiagnosisLink className="ml-8 hidden md:inline-flex" />
+            <DiagnosisLink
+              placement="header"
+              className="ml-8 hidden md:inline-flex"
+            />
 
             <button
               type="button"
@@ -141,7 +146,7 @@ export default function SiteHeader() {
                 className="flex flex-col gap-8 text-lg"
                 onNavigate={() => setMenuOpen(false)}
               />
-              <DiagnosisLink className="mt-8" />
+              <DiagnosisLink placement="mobile_menu" className="mt-8" />
             </div>
           </div>
         </div>

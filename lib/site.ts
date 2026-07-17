@@ -11,6 +11,17 @@ export const siteMetadata = {
   },
 } as const;
 
+export const BOOKING_URL = "https://whattime.co.kr/2percent-bsbrander";
+
+export function getBookingUrl(placement: string) {
+  const url = new URL(BOOKING_URL);
+  url.searchParams.set("utm_source", "2percent_home");
+  url.searchParams.set("utm_medium", "website");
+  url.searchParams.set("utm_content", placement);
+
+  return url.toString();
+}
+
 export function getSiteUrl() {
   if (process.env.NEXT_PUBLIC_SITE_URL) {
     return process.env.NEXT_PUBLIC_SITE_URL;
