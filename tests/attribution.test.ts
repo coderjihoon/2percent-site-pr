@@ -36,6 +36,7 @@ test("허용된 광고 유입값만 읽는다", () => {
 
 test("이메일·전화번호·지나치게 긴 값은 제외한다", () => {
   const params = new URLSearchParams({
+    fbclid: "TEST_FBCLID_20260717",
     utm_source: "lead_customer@example.com_source",
     utm_term: "audience_010-2840-1608_test",
     utm_campaign: "x".repeat(201),
@@ -43,6 +44,7 @@ test("이메일·전화번호·지나치게 긴 값은 제외한다", () => {
   });
 
   assert.deepEqual(getAttributionFromSearchParams(params), {
+    fbclid: "TEST_FBCLID_20260717",
     utm_content: "safe-creative",
   });
 });

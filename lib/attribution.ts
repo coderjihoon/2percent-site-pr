@@ -29,8 +29,8 @@ function sanitizeValue(key: AttributionKey, value: unknown) {
     !trimmed ||
     trimmed.length > maxLength ||
     CONTROL_CHARACTER_PATTERN.test(trimmed) ||
-    EMAIL_PATTERN.test(trimmed) ||
-    PHONE_PATTERN.test(trimmed)
+    (key !== "fbclid" &&
+      (EMAIL_PATTERN.test(trimmed) || PHONE_PATTERN.test(trimmed)))
   ) {
     return null;
   }
