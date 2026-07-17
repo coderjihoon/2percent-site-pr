@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { getBookingUrl } from "@/lib/site";
+import AttributedBookingLink from "@/components/tracking/AttributedBookingLink";
 
 const navItems = [
   { label: "Works", href: "/work" },
@@ -19,12 +19,12 @@ function DiagnosisLink({
   className?: string;
 }) {
   return (
-    <a
-      href={getBookingUrl(placement)}
+    <AttributedBookingLink
+      placement={placement}
       className={`inline-flex min-h-12 items-center justify-between gap-4 border border-accent bg-accent px-5 text-sm font-medium text-foreground transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className ?? ""}`}
     >
       마케팅 진단받기<span aria-hidden="true">↗</span>
-    </a>
+    </AttributedBookingLink>
   );
 }
 

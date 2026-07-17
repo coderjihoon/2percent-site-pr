@@ -1,0 +1,109 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  buildAttributedBookingUrl,
+  getAttributionFromSearchParams,
+  parseStoredAttribution,
+  serializeAttribution,
+} from "../lib/attribution";
+
+const BASE_URL =
+  "https://whattime.co.kr/2percent-bsbrander/meeting?time_zone=Asia%2FSeoul&utm_source=2percent_home&utm_medium=website&utm_content=hero&cta_placement=hero";
+
+test("허용된 광고 유입값만 읽는다", () => {
+  const params = new URLSearchParams({
+    fbclid: "fb-click-id",
+    utm_source: "meta",
+    utm_medium: "paid_social",
+    utm_campaign: "qna_feed",
+    utm_id: "campaign-01",
+    utm_term: "broad",
+    utm_content: "qna_card_01",
+    email: "customer@example.com",
+    arbitrary: "blocked",
+  });
+
+  assert.deepEqual(getAttributionFromSearchParams(params), {
+    fbclid: "fb-click-id",
+    utm_source: "meta",
+    utm_medium: "paid_social",
+    utm_campaign: "qna_feed",
+    utm_id: "campaign-01",
+    utm_term: "broad",
+    utm_content: "qna_card_01",
+  });
+});
+
+test("이메일·전화번호·지나치게 긴 값은 제외한다", () => {
+  const params = new URLSearchParams({
+    utm_source: "customer@example.com",
+    utm_term: "010-2840-1608",
+    utm_campaign: "x".repeat(201),
+    utm_content: "safe-creative",
+  });
+
+  assert.deepEqual(getAttributionFromSearchParams(params), {
+    utm_content: "safe-creative",
+  });
+});
+
+test("광고 UTM을 보존하고 버튼 위치를 별도 값으로 둔다", () => {
+  const result = new URL(
+    buildAttributedBookingUrl(BASE_URL, "diagnosis", {
+      fbclid: "fb-click-id",
+      utm_source: "meta",
+      utm_medium: "paid_social",
+      utm_campaign: "recruitment_feed",
+      utm_content: "recruitment_card_02",
+    }),
+  );
+
+  assert.equal(result.searchParams.get("fbclid"), "fb-click-id");
+  assert.equal(result.searchParams.get("utm_source"), "meta");
+  assert.equal(result.searchParams.get("utm_medium"), "paid_social");
+  assert.equal(result.searchParams.get("utm_campaign"), "recruitment_feed");
+  assert.equal(result.searchParams.get("utm_content"), "recruitment_card_02");
+  assert.equal(result.searchParams.get("cta_placement"), "diagnosis");
+  assert.equal(result.searchParams.get("time_zone"), "Asia/Seoul");
+});
+
+test("광고 유입값이 없으면 홈페이지 기본 구분값을 유지한다", () => {
+  const result = new URL(buildAttributedBookingUrl(BASE_URL, "hero", {}));
+
+  assert.equal(result.searchParams.get("utm_source"), "2percent_home");
+  assert.equal(result.searchParams.get("utm_medium"), "website");
+  assert.equal(result.searchParams.get("utm_content"), "hero");
+  assert.equal(result.searchParams.get("cta_placement"), "hero");
+});
+
+test("저장된 값도 같은 허용·개인정보 규칙으로 다시 검사한다", () => {
+  const capturedAt = 1_000;
+  assert.deepEqual(
+    parseStoredAttribution(
+      serializeAttribution(
+        {
+          fbclid: "stored-click-id",
+          utm_source: "meta",
+          utm_term: "customer@example.com",
+        },
+        capturedAt,
+      ),
+      capturedAt + 1,
+    ),
+    { fbclid: "stored-click-id", utm_source: "meta" },
+  );
+  assert.deepEqual(parseStoredAttribution("not-json", capturedAt + 1), {});
+});
+
+test("광고 유입값은 7일 뒤 만료된다", () => {
+  const capturedAt = 1_000;
+  const stored = serializeAttribution({ fbclid: "stored-click-id" }, capturedAt);
+
+  assert.deepEqual(parseStoredAttribution(stored, capturedAt + 1), {
+    fbclid: "stored-click-id",
+  });
+  assert.deepEqual(
+    parseStoredAttribution(stored, capturedAt + 7 * 24 * 60 * 60 * 1000),
+    {},
+  );
+});

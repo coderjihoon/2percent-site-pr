@@ -12,13 +12,14 @@ export const siteMetadata = {
 } as const;
 
 export const BOOKING_URL =
-  "https://whattime.co.kr/2percent-bsbrander/meeting?time_zone=Asia%2FSeoul&times=2026-07-17T00%3A00%3A00%2B09%3A00";
+  "https://whattime.co.kr/2percent-bsbrander/meeting?time_zone=Asia%2FSeoul";
 
 export function getBookingUrl(placement: string) {
   const url = new URL(BOOKING_URL);
   url.searchParams.set("utm_source", "2percent_home");
   url.searchParams.set("utm_medium", "website");
   url.searchParams.set("utm_content", placement);
+  url.searchParams.set("cta_placement", placement);
 
   return url.toString();
 }

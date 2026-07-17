@@ -6,6 +6,7 @@ import "pretendard/dist/web/variable/pretendardvariable.css";
 import "./globals.css";
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -42,7 +43,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full bg-background text-foreground antialiased">
-        <SiteShell>{children}</SiteShell>
+        <SiteShell metaPixelId={metaPixelId}>{children}</SiteShell>
       </body>
       {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
     </html>

@@ -1,0 +1,122 @@
+export const ATTRIBUTION_STORAGE_KEY = "2percent.meta-attribution.v1";
+export const ATTRIBUTION_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+
+export const ATTRIBUTION_KEYS = [
+  "fbclid",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_id",
+  "utm_term",
+  "utm_content",
+] as const;
+
+export type AttributionKey = (typeof ATTRIBUTION_KEYS)[number];
+export type AttributionValues = Partial<Record<AttributionKey, string>>;
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/i;
+const PHONE_PATTERN = /^(?:\+?82[-.\s]?)?0?\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}$/;
+const CONTROL_CHARACTER_PATTERN = /[\u0000-\u001f\u007f]/;
+
+function sanitizeValue(key: AttributionKey, value: unknown) {
+  if (typeof value !== "string") return null;
+
+  const trimmed = value.trim();
+  const maxLength = key === "fbclid" ? 500 : 200;
+
+  if (
+    !trimmed ||
+    trimmed.length > maxLength ||
+    CONTROL_CHARACTER_PATTERN.test(trimmed) ||
+    EMAIL_PATTERN.test(trimmed) ||
+    PHONE_PATTERN.test(trimmed)
+  ) {
+    return null;
+  }
+
+  return trimmed;
+}
+
+export function getAttributionFromSearchParams(
+  searchParams: URLSearchParams,
+): AttributionValues {
+  const attribution: AttributionValues = {};
+
+  for (const key of ATTRIBUTION_KEYS) {
+    const value = sanitizeValue(key, searchParams.get(key));
+    if (value) attribution[key] = value;
+  }
+
+  return attribution;
+}
+
+export function serializeAttribution(
+  attribution: AttributionValues,
+  capturedAt = Date.now(),
+) {
+  return JSON.stringify({
+    expiresAt: capturedAt + ATTRIBUTION_RETENTION_MS,
+    values: attribution,
+  });
+}
+
+export function parseStoredAttribution(
+  rawValue: string | null,
+  now = Date.now(),
+) {
+  if (!rawValue) return {};
+
+  try {
+    const stored = JSON.parse(rawValue) as {
+      expiresAt?: unknown;
+      values?: unknown;
+    };
+
+    if (
+      typeof stored.expiresAt !== "number" ||
+      stored.expiresAt <= now ||
+      !stored.values ||
+      typeof stored.values !== "object"
+    ) {
+      return {};
+    }
+
+    const parsed = stored.values as Record<string, unknown>;
+    const attribution: AttributionValues = {};
+
+    for (const key of ATTRIBUTION_KEYS) {
+      const value = sanitizeValue(key, parsed[key]);
+      if (value) attribution[key] = value;
+    }
+
+    return attribution;
+  } catch {
+    return {};
+  }
+}
+
+export function hasAttribution(attribution: AttributionValues) {
+  return ATTRIBUTION_KEYS.some((key) => Boolean(attribution[key]));
+}
+
+export function buildAttributedBookingUrl(
+  baseUrl: string,
+  placement: string,
+  attribution: AttributionValues,
+) {
+  const url = new URL(baseUrl);
+  url.searchParams.set("cta_placement", placement);
+
+  if (hasAttribution(attribution)) {
+    for (const key of ATTRIBUTION_KEYS) {
+      url.searchParams.delete(key);
+    }
+
+    for (const key of ATTRIBUTION_KEYS) {
+      const value = attribution[key];
+      if (value) url.searchParams.set(key, value);
+    }
+  }
+
+  return url.toString();
+}

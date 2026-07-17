@@ -7,8 +7,8 @@ import DecisionFunnelChart from "@/components/home/DecisionFunnelChart";
 import FaqList from "@/components/home/FaqList";
 import HeroBackground from "@/components/home/HeroBackground";
 import ProblemScrollStory from "@/components/home/ProblemScrollStory";
+import AttributedBookingLink from "@/components/tracking/AttributedBookingLink";
 import { getAllPortfolios } from "@/lib/portfolios";
-import { getBookingUrl } from "@/lib/site";
 import type { Portfolio } from "@/types/portfolio";
 
 export const revalidate = 60;
@@ -112,13 +112,13 @@ function BookingLink({
   const classes = `inline-flex min-h-12 items-center justify-between gap-4 border border-accent px-5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:px-6 ${className}`;
 
   return (
-    <a
-      href={getBookingUrl(placement)}
+    <AttributedBookingLink
+      placement={placement}
       className={`${classes} bg-accent text-foreground hover:bg-accent-hover`}
     >
       마케팅 진단받기(30분)
       <span aria-hidden="true">↗</span>
-    </a>
+    </AttributedBookingLink>
   );
 }
 
