@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import SiteShell from "@/components/layout/SiteShell";
 import { getSiteUrl, siteMetadata } from "@/lib/site";
 import "pretendard/dist/web/variable/pretendardvariable.css";
 import "./globals.css";
+
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -41,6 +44,7 @@ export default function RootLayout({
       <body className="min-h-full bg-background text-foreground antialiased">
         <SiteShell>{children}</SiteShell>
       </body>
+      {gaMeasurementId ? <GoogleAnalytics gaId={gaMeasurementId} /> : null}
     </html>
   );
 }

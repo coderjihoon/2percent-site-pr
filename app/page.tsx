@@ -41,7 +41,7 @@ const methods = [
 const diagnosisSteps = [
   "되는시간에서 일정과 업체명(이름란)·전화번호를 남깁니다.",
   "이퍼센트가 홈페이지·판매 페이지·SNS·후기를 먼저 점검합니다.",
-  "온라인 미팅에서 60분 동안 선택과 매출을 막는 핵심 문제 하나를 진단합니다.",
+  "온라인 미팅에서 30분 동안 선택과 매출을 막는 핵심 문제 하나를 진단합니다.",
   "진단 종료 후 24시간 안에 진단 노트와 3개월 제안서를 전달합니다.",
 ] as const;
 
@@ -202,7 +202,7 @@ export default async function Home() {
         },
         {
           title: "검증",
-          body: "9일간 광고비 24만 원으로 플레이스 방문 1,903회를 만들었습니다. 마케팅 직후 플레이스 유입은 29%, 한 달 만에 전화 문의는 125% 증가했고, 릴스는 12만 회 노출되었습니다.",
+          body: "9일간 광고비 24만 원으로 플레이스 방문 약 2,667회를 만들었습니다. 마케팅 직후 플레이스 유입은 29%, 한 달 만에 전화 문의는 125% 증가했고, 릴스는 12만 회 노출되었습니다.",
         },
       ],
       href: gongwon ? `/${gongwon.slug}` : undefined,
@@ -335,7 +335,7 @@ export default async function Home() {
 
       <section id="diagnosis" className="border-b border-border bg-surface">
         <div className="mx-auto max-w-[1400px] px-6 py-24 md:px-10 md:py-32">
-          <SectionLabel>04. 60min diagnosis</SectionLabel>
+          <SectionLabel>04. 30min diagnosis</SectionLabel>
           <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(420px,1fr)] lg:gap-24">
             <div>
               <h2 className="text-balance text-[clamp(2rem,5.0746vw,3.75rem)] font-medium leading-[1.08] tracking-tight">
@@ -343,7 +343,7 @@ export default async function Home() {
                 찾습니다.
               </h2>
               <p className="mt-8 max-w-2xl text-[0.9375rem] leading-8 text-foreground-muted md:text-[1.0625rem]">
-                60분 동안 선택과 매출을 막는 가장 큰 문제 하나를 진단하고,
+                30분 동안 선택과 매출을 막는 가장 큰 문제 하나를 진단하고,
                 그 문제를 해결할 3개월 실행안을 설계해 제안합니다.
               </p>
               <div className="mt-9 max-w-[320px]">

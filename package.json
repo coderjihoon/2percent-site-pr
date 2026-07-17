@@ -10,6 +10,7 @@
     "compress-video": "bash scripts/compress-video.sh"
   },
   "dependencies": {
+    "@next/third-parties": "16.2.9",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^5.31.1",
     "@types/three": "^0.160.0",
