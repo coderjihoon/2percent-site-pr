@@ -29,18 +29,22 @@ export default function AttributedBookingLink({
 
   useEffect(() => {
     const updateHref = () => {
-      try {
-        const incoming = getAttributionFromSearchParams(
-          new URL(window.location.href).searchParams,
-        );
-        let attribution = incoming;
+      const incoming = getAttributionFromSearchParams(
+        new URL(window.location.href).searchParams,
+      );
+      let attribution = incoming;
 
-        if (hasAttribution(incoming)) {
+      if (hasAttribution(incoming)) {
+        try {
           window.localStorage.setItem(
             ATTRIBUTION_STORAGE_KEY,
             serializeAttribution(incoming),
           );
-        } else {
+        } catch {
+          // 현재 광고 클릭값은 저장소 사용 가능 여부와 무관하게 전달한다.
+        }
+      } else {
+        try {
           attribution = parseStoredAttribution(
             window.localStorage.getItem(ATTRIBUTION_STORAGE_KEY),
           );
@@ -48,8 +52,12 @@ export default function AttributedBookingLink({
           if (!hasAttribution(attribution)) {
             window.localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
           }
+        } catch {
+          attribution = {};
         }
+      }
 
+      try {
         setHref(
           buildAttributedBookingUrl(fallbackHref, placement, attribution),
         );
