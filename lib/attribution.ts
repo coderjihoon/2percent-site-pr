@@ -31,7 +31,7 @@ export function getAvailableAttributionStorage(
 
 const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/i;
 const PHONE_PATTERN =
-  /(?:^|[^\d])(?:\+?82[-.\s]?)?0?\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}(?:$|[^\d])/;
+  /(?:^|[^\d])(?:\+?82[-.\s]?(?:10|2|[3-8]\d)[-.\s]?\d{3,4}[-.\s]?\d{4}|0(?:10|2|[3-8]\d)[-.\s]?\d{3,4}[-.\s]?\d{4})(?:$|[^\d])/;
 const CONTROL_CHARACTER_PATTERN = /[\u0000-\u001f\u007f]/;
 
 function sanitizeValue(key: AttributionKey, value: unknown) {

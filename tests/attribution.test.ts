@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   DIAGNOSIS_CTA_EVENT_NAME,
+  DIAGNOSIS_CTA_PLACEMENTS,
   getDiagnosisCtaEventParams,
 } from "../lib/analytics";
 import {
@@ -55,6 +56,21 @@ test("이메일·전화번호·지나치게 긴 값은 제외한다", () => {
   });
 });
 
+test("전화번호는 제외하되 날짜가 포함된 정상 광고값은 유지한다", () => {
+  const params = new URLSearchParams({
+    utm_campaign: "qna_20260717",
+    utm_id: "campaign_20260717_01",
+    utm_term: "+82-10-2840-1608",
+    utm_content: "cta_recheck_20260717",
+  });
+
+  assert.deepEqual(getAttributionFromSearchParams(params), {
+    utm_campaign: "qna_20260717",
+    utm_id: "campaign_20260717_01",
+    utm_content: "cta_recheck_20260717",
+  });
+});
+
 test("광고 UTM을 보존하고 버튼 위치를 별도 값으로 둔다", () => {
   const result = new URL(
     buildAttributedBookingUrl(BASE_URL, "diagnosis", {
@@ -79,14 +95,20 @@ test("광고 UTM을 보존하고 버튼 위치를 별도 값으로 둔다", () =
 
 test("진단 CTA는 위치와 무관하게 같은 GA 사건명을 쓴다", () => {
   assert.equal(DIAGNOSIS_CTA_EVENT_NAME, "diagnosis_cta_click");
-  assert.deepEqual(getDiagnosisCtaEventParams("hero"), {
-    booking_provider: "whattime",
-    cta_placement: "hero",
-  });
-  assert.deepEqual(getDiagnosisCtaEventParams("final"), {
-    booking_provider: "whattime",
-    cta_placement: "final",
-  });
+  assert.deepEqual(DIAGNOSIS_CTA_PLACEMENTS, [
+    "header",
+    "mobile_menu",
+    "hero",
+    "diagnosis",
+    "final",
+  ]);
+
+  for (const placement of DIAGNOSIS_CTA_PLACEMENTS) {
+    assert.deepEqual(getDiagnosisCtaEventParams(placement), {
+      booking_provider: "whattime",
+      cta_placement: placement,
+    });
+  }
 });
 
 test("광고 유입값이 없으면 홈페이지 기본 구분값을 유지한다", () => {

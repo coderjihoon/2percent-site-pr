@@ -7,6 +7,7 @@ import {
   DIAGNOSIS_CTA_EVENT_NAME,
   getDiagnosisCtaEventParams,
 } from "@/lib/analytics";
+import type { DiagnosisCtaPlacement } from "@/lib/analytics";
 import {
   buildAttributedBookingUrl,
   getAvailableAttributionStorage,
@@ -18,7 +19,7 @@ type AttributedBookingLinkProps = Omit<
   ComponentPropsWithoutRef<"a">,
   "href"
 > & {
-  placement: string;
+  placement: DiagnosisCtaPlacement;
 };
 
 export default function AttributedBookingLink({
