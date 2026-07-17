@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  DIAGNOSIS_CTA_EVENT_NAME,
+  getDiagnosisCtaEventParams,
+} from "../lib/analytics";
+import {
   buildAttributedBookingUrl,
   getAvailableAttributionStorage,
   getAttributionFromSearchParams,
@@ -58,6 +62,7 @@ test("광고 UTM을 보존하고 버튼 위치를 별도 값으로 둔다", () =
       utm_source: "meta",
       utm_medium: "paid_social",
       utm_campaign: "recruitment_feed",
+      utm_term: "business_owner",
       utm_content: "recruitment_card_02",
     }),
   );
@@ -66,9 +71,22 @@ test("광고 UTM을 보존하고 버튼 위치를 별도 값으로 둔다", () =
   assert.equal(result.searchParams.get("utm_source"), "meta");
   assert.equal(result.searchParams.get("utm_medium"), "paid_social");
   assert.equal(result.searchParams.get("utm_campaign"), "recruitment_feed");
+  assert.equal(result.searchParams.get("utm_term"), "business_owner");
   assert.equal(result.searchParams.get("utm_content"), "recruitment_card_02");
   assert.equal(result.searchParams.get("cta_placement"), "diagnosis");
   assert.equal(result.searchParams.get("time_zone"), "Asia/Seoul");
+});
+
+test("진단 CTA는 위치와 무관하게 같은 GA 사건명을 쓴다", () => {
+  assert.equal(DIAGNOSIS_CTA_EVENT_NAME, "diagnosis_cta_click");
+  assert.deepEqual(getDiagnosisCtaEventParams("hero"), {
+    booking_provider: "whattime",
+    cta_placement: "hero",
+  });
+  assert.deepEqual(getDiagnosisCtaEventParams("final"), {
+    booking_provider: "whattime",
+    cta_placement: "final",
+  });
 });
 
 test("광고 유입값이 없으면 홈페이지 기본 구분값을 유지한다", () => {

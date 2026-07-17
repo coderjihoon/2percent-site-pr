@@ -2,6 +2,11 @@
 
 import type { ComponentPropsWithoutRef } from "react";
 import { useEffect, useState } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
+import {
+  DIAGNOSIS_CTA_EVENT_NAME,
+  getDiagnosisCtaEventParams,
+} from "@/lib/analytics";
 import {
   buildAttributedBookingUrl,
   getAvailableAttributionStorage,
@@ -19,6 +24,7 @@ type AttributedBookingLinkProps = Omit<
 export default function AttributedBookingLink({
   placement,
   children,
+  onClick,
   ...props
 }: AttributedBookingLinkProps) {
   const fallbackHref = getBookingUrl(placement);
@@ -52,8 +58,22 @@ export default function AttributedBookingLink({
     };
   }, [fallbackHref, placement]);
 
+  const handleClick: NonNullable<
+    ComponentPropsWithoutRef<"a">["onClick"]
+  > = (event) => {
+    onClick?.(event);
+
+    if (event.defaultPrevented) return;
+
+    sendGAEvent(
+      "event",
+      DIAGNOSIS_CTA_EVENT_NAME,
+      getDiagnosisCtaEventParams(placement),
+    );
+  };
+
   return (
-    <a href={href} {...props}>
+    <a href={href} onClick={handleClick} {...props}>
       {children}
     </a>
   );
