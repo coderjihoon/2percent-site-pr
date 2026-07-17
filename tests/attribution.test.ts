@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   buildAttributedBookingUrl,
+  getAvailableAttributionStorage,
   getAttributionFromSearchParams,
   parseStoredAttribution,
   resolveAttribution,
@@ -139,4 +140,69 @@ test("저장소 쓰기가 실패해도 현재 광고 클릭값은 유지한다",
     utm_source: "facebook",
     utm_content: "qna_card_01",
   });
+});
+
+test("저장소 자체 접근이 차단돼도 현재 광고 클릭값은 유지한다", () => {
+  const storage = getAvailableAttributionStorage(() => {
+    throw new Error("blocked getter");
+  });
+  const params = new URLSearchParams({
+    fbclid: "current-click-id",
+    utm_source: "facebook",
+  });
+
+  assert.equal(storage, null);
+  assert.deepEqual(resolveAttribution(params, storage, 1_000), {
+    fbclid: "current-click-id",
+    utm_source: "facebook",
+  });
+});
+
+test("저장소 읽기가 실패하면 광고 유입값이 없는 방문으로 처리한다", () => {
+  const unreadableStorage = {
+    getItem() {
+      throw new Error("blocked read");
+    },
+    setItem() {},
+    removeItem() {},
+  };
+
+  assert.deepEqual(
+    resolveAttribution(new URLSearchParams(), unreadableStorage, 1_000),
+    {},
+  );
+});
+
+test("정상 저장된 광고 유입값은 재방문 때 다시 읽는다", () => {
+  const values = new Map<string, string>();
+  const memoryStorage = {
+    getItem(key: string) {
+      return values.get(key) ?? null;
+    },
+    setItem(key: string, value: string) {
+      values.set(key, value);
+    },
+    removeItem(key: string) {
+      values.delete(key);
+    },
+  };
+  const firstVisit = new URLSearchParams({
+    fbclid: "stored-click-id",
+    utm_campaign: "qna_feed",
+    utm_content: "qna_card_01",
+  });
+
+  assert.deepEqual(resolveAttribution(firstVisit, memoryStorage, 1_000), {
+    fbclid: "stored-click-id",
+    utm_campaign: "qna_feed",
+    utm_content: "qna_card_01",
+  });
+  assert.deepEqual(
+    resolveAttribution(new URLSearchParams(), memoryStorage, 1_001),
+    {
+      fbclid: "stored-click-id",
+      utm_campaign: "qna_feed",
+      utm_content: "qna_card_01",
+    },
+  );
 });

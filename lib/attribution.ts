@@ -19,6 +19,16 @@ export type AttributionStorage = {
   removeItem(key: string): void;
 };
 
+export function getAvailableAttributionStorage(
+  getStorage: () => AttributionStorage | null,
+) {
+  try {
+    return getStorage();
+  } catch {
+    return null;
+  }
+}
+
 const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/i;
 const PHONE_PATTERN =
   /(?:^|[^\d])(?:\+?82[-.\s]?)?0?\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}(?:$|[^\d])/;
