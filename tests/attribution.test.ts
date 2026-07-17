@@ -4,6 +4,7 @@ import {
   buildAttributedBookingUrl,
   getAttributionFromSearchParams,
   parseStoredAttribution,
+  resolveAttribution,
   serializeAttribution,
 } from "../lib/attribution";
 
@@ -108,4 +109,34 @@ test("광고 유입값은 7일 뒤 만료된다", () => {
     parseStoredAttribution(stored, capturedAt + 7 * 24 * 60 * 60 * 1000),
     {},
   );
+});
+
+test("저장소 쓰기가 실패해도 현재 광고 클릭값은 유지한다", () => {
+  const blockedStorage = {
+    getItem() {
+      throw new Error("blocked");
+    },
+    setItem() {
+      throw new Error("blocked");
+    },
+    removeItem() {
+      throw new Error("blocked");
+    },
+  };
+  const params = new URLSearchParams({
+    fbclid: "current-click-id",
+    utm_source: "facebook",
+    utm_content: "qna_card_01",
+  });
+
+  assert.deepEqual(resolveAttribution(params, blockedStorage, 1_000), {
+    fbclid: "current-click-id",
+    utm_source: "facebook",
+    utm_content: "qna_card_01",
+  });
+  assert.deepEqual(resolveAttribution(params, null, 1_000), {
+    fbclid: "current-click-id",
+    utm_source: "facebook",
+    utm_content: "qna_card_01",
+  });
 });

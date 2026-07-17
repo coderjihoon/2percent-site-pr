@@ -13,6 +13,11 @@ export const ATTRIBUTION_KEYS = [
 
 export type AttributionKey = (typeof ATTRIBUTION_KEYS)[number];
 export type AttributionValues = Partial<Record<AttributionKey, string>>;
+export type AttributionStorage = {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+};
 
 const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/i;
 const PHONE_PATTERN =
@@ -98,6 +103,45 @@ export function parseStoredAttribution(
 
 export function hasAttribution(attribution: AttributionValues) {
   return ATTRIBUTION_KEYS.some((key) => Boolean(attribution[key]));
+}
+
+export function resolveAttribution(
+  searchParams: URLSearchParams,
+  storage: AttributionStorage | null,
+  capturedAt = Date.now(),
+) {
+  const incoming = getAttributionFromSearchParams(searchParams);
+
+  if (hasAttribution(incoming)) {
+    try {
+      if (!storage) return incoming;
+      storage.setItem(
+        ATTRIBUTION_STORAGE_KEY,
+        serializeAttribution(incoming, capturedAt),
+      );
+    } catch {
+      // 저장 실패는 현재 광고 클릭값의 즉시 전달을 막지 않는다.
+    }
+
+    return incoming;
+  }
+
+  if (!storage) return {};
+
+  try {
+    const stored = parseStoredAttribution(
+      storage.getItem(ATTRIBUTION_STORAGE_KEY),
+      capturedAt,
+    );
+
+    if (!hasAttribution(stored)) {
+      storage.removeItem(ATTRIBUTION_STORAGE_KEY);
+    }
+
+    return stored;
+  } catch {
+    return {};
+  }
 }
 
 export function buildAttributedBookingUrl(

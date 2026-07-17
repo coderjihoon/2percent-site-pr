@@ -3,12 +3,9 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { useEffect, useState } from "react";
 import {
-  ATTRIBUTION_STORAGE_KEY,
+  type AttributionStorage,
   buildAttributedBookingUrl,
-  getAttributionFromSearchParams,
-  hasAttribution,
-  parseStoredAttribution,
-  serializeAttribution,
+  resolveAttribution,
 } from "@/lib/attribution";
 import { getBookingUrl } from "@/lib/site";
 
@@ -29,33 +26,18 @@ export default function AttributedBookingLink({
 
   useEffect(() => {
     const updateHref = () => {
-      const incoming = getAttributionFromSearchParams(
-        new URL(window.location.href).searchParams,
-      );
-      let attribution = incoming;
+      let storage: AttributionStorage | null = null;
 
-      if (hasAttribution(incoming)) {
-        try {
-          window.localStorage.setItem(
-            ATTRIBUTION_STORAGE_KEY,
-            serializeAttribution(incoming),
-          );
-        } catch {
-          // 현재 광고 클릭값은 저장소 사용 가능 여부와 무관하게 전달한다.
-        }
-      } else {
-        try {
-          attribution = parseStoredAttribution(
-            window.localStorage.getItem(ATTRIBUTION_STORAGE_KEY),
-          );
-
-          if (!hasAttribution(attribution)) {
-            window.localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
-          }
-        } catch {
-          attribution = {};
-        }
+      try {
+        storage = window.localStorage;
+      } catch {
+        // 보관소 접근이 차단돼도 현재 광고 클릭값은 즉시 전달한다.
       }
+
+      const attribution = resolveAttribution(
+        new URL(window.location.href).searchParams,
+        storage,
+      );
 
       try {
         setHref(
