@@ -14,8 +14,9 @@ export const ATTRIBUTION_KEYS = [
 export type AttributionKey = (typeof ATTRIBUTION_KEYS)[number];
 export type AttributionValues = Partial<Record<AttributionKey, string>>;
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/i;
-const PHONE_PATTERN = /^(?:\+?82[-.\s]?)?0?\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}$/;
+const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/i;
+const PHONE_PATTERN =
+  /(?:^|[^\d])(?:\+?82[-.\s]?)?0?\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}(?:$|[^\d])/;
 const CONTROL_CHARACTER_PATTERN = /[\u0000-\u001f\u007f]/;
 
 function sanitizeValue(key: AttributionKey, value: unknown) {
