@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const navItems = [
+  { label: "클래스풀", href: "/classfull" },
   { label: "Works", href: "/work" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -37,7 +38,10 @@ function NavLinks({
 
   const isWorkRoute =
     pathname === "/work" ||
-    (pathname !== "/" && pathname !== "/contact" && pathname !== "/about");
+    (pathname !== "/" &&
+      pathname !== "/contact" &&
+      pathname !== "/about" &&
+      pathname !== "/classfull");
 
   return (
     <nav className={className}>
