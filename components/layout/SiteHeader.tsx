@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import AttributedBookingLink from "@/components/tracking/AttributedBookingLink";
 
 const navItems = [
-  { label: "클래스풀", href: "/classfull" },
+  { label: "Class-Full", href: "/classfull" },
   { label: "Works", href: "/work" },
   { label: "Contact", href: "/contact" },
 ] as const;
