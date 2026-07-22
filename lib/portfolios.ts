@@ -22,6 +22,8 @@ function sortPortfolios(portfolios: Portfolio[]): Portfolio[] {
 }
 
 async function fetchPortfoliosFromSanity(): Promise<Portfolio[]> {
+  if (!sanityClient) return [];
+
   const raw = await sanityClient.fetch<SanityPortfolio[]>(
     portfoliosQuery,
     {},
@@ -57,6 +59,10 @@ export async function getPortfolioBySlug(
   slug: string,
 ): Promise<Portfolio | undefined> {
   if (!isSanityConfigured) {
+    return undefined;
+  }
+
+  if (!sanityClient) {
     return undefined;
   }
 
@@ -106,6 +112,10 @@ export async function getRelatedPortfolios(
 
 export async function getAllSlugs(): Promise<string[]> {
   if (!isSanityConfigured) {
+    return [];
+  }
+
+  if (!sanityClient) {
     return [];
   }
 

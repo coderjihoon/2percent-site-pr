@@ -1,9 +1,16 @@
 import { createClient } from "next-sanity";
-import { apiVersion, dataset, projectId } from "@/sanity/env";
-
-export const sanityClient = createClient({
-  projectId,
-  dataset,
+import {
   apiVersion,
-  useCdn: true,
-});
+  dataset,
+  isSanityConfigured,
+  projectId,
+} from "@/sanity/env";
+
+export const sanityClient = isSanityConfigured
+  ? createClient({
+      projectId: projectId!,
+      dataset: dataset!,
+      apiVersion,
+      useCdn: true,
+    })
+  : null;

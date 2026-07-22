@@ -2,6 +2,17 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+### Optional Sanity setup
+
+The site can run without Sanity; portfolio pages will be empty until it is
+configured. To connect a Sanity project, copy `.env.example` to `.env.local`
+and provide both values:
+
+```bash
+NEXT_PUBLIC_SANITY_PROJECT_ID=your-project-id
+NEXT_PUBLIC_SANITY_DATASET=production
+```
+
 First, run the development server:
 
 ```bash
